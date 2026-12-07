@@ -330,6 +330,16 @@
 <body class="min-h-screen lg:h-screen lg:overflow-hidden pt-5 pb-12 px-3 sm:px-4 overflow-x-hidden flex flex-col">
 
     <!-- ========================================================== -->
+    <!-- 관리자 전용 최상단 사이트 브랜딩(타이틀/파비콘) 플로팅 바    -->
+    <!-- ========================================================== -->
+    <div id="topGlobalAdminBar" class="hidden fixed top-2.5 left-3 z-[105] flex items-center gap-1.5">
+        <button onclick="openSiteSettingsModal()" class="pixel-btn px-2.5 py-1 text-[11px] font-bold flex items-center gap-1.5 shadow-sm">
+            <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><circle cx="8" cy="8" r="5" fill="#ffd9e7" stroke="#df8fb0" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" fill="#ffffff"/></svg>
+            <span>타이틀 / 파비콘</span>
+        </button>
+    </div>
+
+    <!-- ========================================================== -->
     <!-- Y2K 파스텔 핑크 OS 바탕화면 공간 (한 화면 안에 깔끔하게 수납) -->
     <!-- ========================================================== -->
     <div class="w-full flex-1 flex flex-col min-h-0">
@@ -404,9 +414,6 @@
                         </button>
                         <button onclick="openFolderModal()" class="pixel-btn px-2 py-0.5 font-bold">
                             + 폴더
-                        </button>
-                        <button onclick="openSiteSettingsModal()" class="pixel-btn px-2 py-0.5 font-bold">
-                            타이틀 / 파비콘
                         </button>
                     </div>
                 </div>
@@ -1284,13 +1291,15 @@
         // 2. UI 렌더링 함수들
         // ==========================================
         function applySiteBranding() {
-            const titleText = state.siteTitle || DEFAULT_SITE_TITLE;
+            const titleText = (state.siteTitle || DEFAULT_SITE_TITLE).trim();
             document.title = `★ ${titleText} ★`;
+            const pageTitleEl = document.getElementById('pageTitleTag');
             const headerEl = document.getElementById('mainSiteHeaderTitle');
             const winTitleEl = document.getElementById('browserWindowTitle');
             const aboutHeadingEl = document.getElementById('aboutCardHeading');
             const taskbarEl = document.getElementById('taskbarSiteName');
 
+            if (pageTitleEl) pageTitleEl.textContent = `★ ${titleText} ★`;
             if (headerEl) headerEl.textContent = titleText;
             if (winTitleEl) winTitleEl.textContent = `${titleText} - Internet Explorer`;
             if (aboutHeadingEl) aboutHeadingEl.textContent = titleText;
@@ -1653,6 +1662,7 @@
         function setOwnerMode(active) {
             state.isOwner = active;
             document.getElementById('ownerControlBar').classList.toggle('hidden', !active);
+            document.getElementById('topGlobalAdminBar').classList.toggle('hidden', !active);
             document.getElementById('addFolderBtn').classList.toggle('hidden', !active);
             document.getElementById('navOwnerBtn').textContent = active ? 'Admin_ON' : 'Owner_Login';
             document.getElementById('footerAuthStatus').textContent = active ? '모드: 주인장 (편집 가능)' : '모드: 방문자 (읽기 전용)';
