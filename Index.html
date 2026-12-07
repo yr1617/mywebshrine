@@ -579,13 +579,13 @@
                 <div class="p-2 text-[11px] space-y-1 bg-[#fffefe]">
                     <div class="flex items-center justify-between">
                         <span class="text-[#9c6379] font-bold">Online Since:</span>
-                        <span id="siteOpenedDate" class="px-1.5 py-0.2 bg-[#fffcf0] border border-[#e6cf85] rounded font-mono font-bold text-[#9c7e28]">
+                        <span id="siteOpenedDate" class="px-1.5 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
                             2026.12.07
                         </span>
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-[#9c6379] font-bold">Running Days:</span>
-                        <span id="siteRunningDays" class="px-1.5 py-0.2 bg-[#f0f9ff] border border-[#9fd0eb] rounded font-mono font-bold text-[#437ca1]">
+                        <span id="siteRunningDays" class="px-1.5 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
                             D+1일째
                         </span>
                     </div>
@@ -597,7 +597,7 @@
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-[#9c6379] font-bold">Saved Links:</span>
-                        <span id="sidebarTotalSites" class="px-1.5 py-0.2 bg-[#f2fff8] border border-[#92dbb5] rounded font-mono font-bold text-[#3b8a61]">
+                        <span id="sidebarTotalSites" class="px-1.5 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
                             0개
                         </span>
                     </div>
@@ -771,6 +771,29 @@
                 <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
                     <button type="button" onclick="closeFolderModal()" class="pixel-btn px-3 py-1">취소</button>
                     <button type="submit" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">만들기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 모달 2-A: 폴더 이름 수정 모달 (주인장 전용)                 -->
+    <!-- ========================================================== -->
+    <div id="renameFolderModal" class="hidden fixed inset-0 z-[120] bg-black/30 flex items-center justify-center p-3">
+        <div class="os-window max-w-sm w-full shadow-xl">
+            <div class="os-titlebar text-xs">
+                <span>폴더 이름 수정하기</span>
+                <button onclick="closeRenameFolderModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
+            </div>
+            <form onsubmit="handleRenameFolderSubmit(event)" class="p-4 space-y-3 text-xs bg-[#fffefe]">
+                <input type="hidden" id="oldFolderNameInput">
+                <div>
+                    <label class="block font-bold mb-1 text-[#9e4769]">새 폴더 이름</label>
+                    <input type="text" id="renameFolderNameInput" required maxlength="18" placeholder="새 폴더 이름 입력" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
+                </div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
+                    <button type="button" onclick="closeRenameFolderModal()" class="pixel-btn px-3 py-1">취소</button>
+                    <button type="submit" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">변경하기</button>
                 </div>
             </form>
         </div>
@@ -1347,13 +1370,21 @@
             listEl.innerHTML = state.categories.map(cat => {
                 const count = state.sites.filter(s => s.category === cat).length;
                 const isActive = state.selectedCategory === cat;
-                const deleteBtn = state.isOwner ? `
-                    <button
-                        type="button"
-                        onclick="event.stopPropagation(); openDeleteFolderModal('${escapeHtml(cat)}');"
-                        title="폴더 삭제"
-                        class="ml-1 px-1 rounded text-[10px] text-[#d45786] hover:bg-[#ffd6e7] font-bold shrink-0"
-                    >×</button>
+                const folderActions = state.isOwner ? `
+                    <div class="flex items-center gap-0.5 pr-1 shrink-0">
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); openRenameFolderModal('${escapeHtml(cat)}');"
+                            title="폴더 이름 수정"
+                            class="px-1 rounded text-[10px] text-[#b55a7d] hover:bg-[#ffd6e7] font-bold"
+                        >✎</button>
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); openDeleteFolderModal('${escapeHtml(cat)}');"
+                            title="폴더 삭제"
+                            class="px-1 rounded text-[10px] text-[#d45786] hover:bg-[#ffd6e7] font-bold"
+                        >×</button>
+                    </div>
                 ` : '';
 
                 return `
@@ -1366,7 +1397,7 @@
                             <span class="truncate">${escapeHtml(cat)}</span>
                             <span class="text-[10px] text-[#a36d82] shrink-0">(${count})</span>
                         </button>
-                        ${deleteBtn}
+                        ${folderActions}
                     </div>
                 `;
             }).join('');
@@ -1767,6 +1798,66 @@
             }
             closeFolderModal();
             showToast(`[${name}] 폴더가 생성되었습니다!`);
+        };
+
+        window.openRenameFolderModal = function(folderName) {
+            if (!state.isOwner) return;
+            document.getElementById('oldFolderNameInput').value = folderName;
+            document.getElementById('renameFolderNameInput').value = folderName;
+            document.getElementById('renameFolderModal').classList.remove('hidden');
+            setTimeout(() => {
+                const input = document.getElementById('renameFolderNameInput');
+                if (input) {
+                    input.focus();
+                    input.select();
+                }
+            }, 30);
+        };
+
+        window.closeRenameFolderModal = function() {
+            document.getElementById('renameFolderModal').classList.add('hidden');
+        };
+
+        window.handleRenameFolderSubmit = async function(e) {
+            e.preventDefault();
+            if (!state.isOwner) return;
+            const oldName = document.getElementById('oldFolderNameInput').value;
+            const newName = document.getElementById('renameFolderNameInput').value.trim().replace(/\s+/g, '_');
+
+            if (!newName) return;
+            if (oldName === newName) {
+                closeRenameFolderModal();
+                return;
+            }
+            if (state.categories.includes(newName)) {
+                showToast('이미 존재하는 폴더 이름이에요!');
+                return;
+            }
+
+            state.categories = state.categories.map(c => c === oldName ? newName : c);
+            if (state.selectedCategory === oldName) {
+                state.selectedCategory = newName;
+            }
+
+            const affectedSites = state.sites.filter(s => s.category === oldName);
+            state.sites = state.sites.map(s => s.category === oldName ? { ...s, category: newName } : s);
+
+            if (state.useFirebase) {
+                await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'meta', 'settings'), { categories: state.categories }, { merge: true });
+                for (const s of affectedSites) {
+                    await updateDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'sites', s.id), { category: newName });
+                }
+            } else {
+                saveLocalFallback();
+                renderAll();
+            }
+
+            if (!document.getElementById('tabArchive').classList.contains('hidden')) {
+                switchMainTab('archive');
+            }
+
+            closeRenameFolderModal();
+            showToast(`폴더 이름이 [${newName}](으)로 변경되었습니다!`);
         };
 
         window.openDeleteFolderModal = function(folderName) {
