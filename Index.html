@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★ My Little Web Shrine ★ - 나의 작은 웹 보물창고</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js (3D 인터넷 지구본 회전용) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- 레트로 픽셀 & 장식 로고 웹폰트 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'DungGeunMo';
+            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        :root {
+            --border-brown: #8a566b;
+            --border-pink: #f497b8;
+            --accent-pink: #ff7aa8;
+            --accent-pink-dark: #d94e82;
+            --accent-sky: #9ad9f5;
+            --accent-mint: #a8e6cf;
+            --text-main: #593b47;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Galmuri11', 'DungGeunMo', sans-serif;
+            color: var(--text-main);
+            /* Y2K 파스텔 핑크 OS 바탕화면 깅엄 + 픽셀 도트 패턴 */
+            background-color: #ffdce9;
+            background-image:
+                linear-gradient(90deg, rgba(255, 255, 255, 0.52) 50%, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.52) 50%, transparent 50%),
+                radial-gradient(#f28fb3 1.5px, transparent 1.5px);
+            background-size: 28px 28px, 28px 28px, 14px 14px;
+            -webkit-font-smoothing: none;
+        }
+
+        /* 클래식 Y2K 파스텔 OS 윈도우 창 프레임 */
+        .os-window {
+            background-color: #fffdfd;
+            border: 2px solid #9c5b74;
+            border-radius: 8px;
+            box-shadow:
+                inset 1px 1px 0 #ffffff,
+                4px 4px 0 #f2a2c0,
+                6px 6px 0 rgba(156, 91, 116, 0.25);
+            position: relative;
+        }
+
+        /* 겹쳐 떠 있는 캐스케이드(중첩 에러/팝업 감성) 윈도우 */
+        .os-window-cascade {
+            background-color: #fffdfd;
+            border: 2px solid #9c5b74;
+            border-radius: 8px;
+            box-shadow:
+                inset 1px 1px 0 #ffffff,
+                5px 5px 0 #ffffff,
+                5px 5px 0 2px #d982a3,
+                10px 10px 0 #ffe3ee,
+                10px 10px 0 2px #9c5b74;
+            position: relative;
+        }
+
+        /* 윈도우 상단 타이틀 바 (단색 + 사선 도트 감성) */
+        .os-titlebar {
+            background-color: #ffb8d2;
+            background-image: repeating-linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.28) 0px,
+                rgba(255, 255, 255, 0.28) 2px,
+                transparent 2px,
+                transparent 6px
+            );
+            border-bottom: 2px solid #9c5b74;
+            border-radius: 6px 6px 0 0;
+            color: #6e2d47;
+            font-weight: bold;
+            padding: 5px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .os-titlebar-sky {
+            background-color: #bde6fa;
+            background-image: repeating-linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.35) 0px,
+                rgba(255, 255, 255, 0.35) 2px,
+                transparent 2px,
+                transparent 6px
+            );
+            border-bottom: 2px solid #5f89a3;
+            border-radius: 6px 6px 0 0;
+            color: #2c5570;
+            font-weight: bold;
+            padding: 5px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        /* 윈도우 우측 상단 [_] [□] [×] 미니 컨트롤 버튼 */
+        .win-ctrl-group {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            shrink: 0;
+        }
+        .win-ctrl-btn {
+            width: 16px;
+            height: 16px;
+            background-color: #fff5f8;
+            border: 1.5px solid #9c5b74;
+            border-radius: 3px;
+            box-shadow: inset 1px 1px 0 #ffffff;
+            font-size: 9px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7d3c56;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        /* 브라우저 주소창 스타일 */
+        .browser-address-bar {
+            background-color: #ffffff;
+            border: 1.5px solid #b5748d;
+            box-shadow: inset 1px 1px 2px rgba(156, 91, 116, 0.18);
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-size: 11px;
+            color: #6e4756;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 레트로 픽셀 버튼 (단색) */
+        .pixel-btn {
+            background-color: #fff2f7;
+            border: 1.5px solid #9c5b74;
+            border-radius: 5px;
+            box-shadow: inset 1px 1px 0 #ffffff, 1.5px 1.5px 0 #d982a3;
+            color: #6e2d47;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .pixel-btn:hover:not(:disabled) {
+            background-color: #ffe0ec;
+            transform: translateY(-1px);
+        }
+
+        .pixel-btn:active:not(:disabled) {
+            transform: translateY(1px);
+            box-shadow: inset 1px 1px 2px #9c5b74;
+        }
+
+        .pixel-btn-pink {
+            background-color: #ff7aa8;
+            border: 1.5px solid #8a3355;
+            color: #ffffff;
+            text-shadow: 1px 1px 0 #9e2d59;
+            box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.55), 1.5px 1.5px 0 #b5577b;
+        }
+
+        .pixel-btn-pink:hover:not(:disabled) {
+            background-color: #f56ea1;
+        }
+
+        /* 도톰하고 둥근 리본 브러시 필기체 스티커 로고 타이틀 */
+        .mega-shrine-title {
+            font-family: 'Pacifico', 'Lobster', cursive;
+            font-weight: 400;
+            font-size: clamp(2.4rem, 5.8vw, 4.1rem);
+            line-height: 1.25;
+            letter-spacing: 0.01em;
+            color: #ffc2da;
+            -webkit-text-stroke: 3px #ff78ab;
+            paint-order: stroke fill;
+            text-shadow:
+                -3px -3px 0 #ffffff,
+                 3px -3px 0 #ffffff,
+                -3px  3px 0 #ffffff,
+                 3px  3px 0 #ffffff,
+                 0px -4px 0 #ffffff,
+                 0px  4px 0 #ffffff,
+                -4px  0px 0 #ffffff,
+                 4px  0px 0 #ffffff,
+                -4px -4px 0 #9c5b74,
+                 4px -4px 0 #9c5b74,
+                -4px  4px 0 #9c5b74,
+                 4px  4px 0 #9c5b74,
+                 5px  7px 0 #e896b6;
+        }
+
+        /* 바탕화면 데스크탑 아이콘 */
+        .desktop-icon-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px dashed transparent;
+            transition: all 0.12s;
+            cursor: pointer;
+        }
+        .desktop-icon-btn:hover {
+            background-color: rgba(255, 255, 255, 0.55);
+            border-color: #c96b8e;
+        }
+        .desktop-icon-label {
+            background-color: rgba(255, 255, 255, 0.88);
+            border: 1px solid #d982a3;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #6e2d47;
+            box-shadow: 1px 1px 0 #f2a2c0;
+        }
+
+        /* 아카이브 카드 & 그리드 패턴 내부 박스 */
+        .inner-grid-paper {
+            background-color: #fffdfd;
+            background-image:
+                linear-gradient(to right, rgba(244, 151, 184, 0.2) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(244, 151, 184, 0.2) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        .site-shrine-card {
+            background-color: #ffffff;
+            border: 1.5px solid #e092b0;
+            border-radius: 6px;
+            box-shadow: 2px 2px 0 #f7cadb;
+            transition: all 0.15s ease;
+        }
+
+        .site-shrine-card:hover {
+            border-color: #ff699f;
+            background-color: #fff7fa;
+            box-shadow: 3px 3px 0 #f2a2c0;
+            transform: translateY(-1px);
+        }
+
+        /* 3D 캔버스 컨테이너 */
+        #globe3dContainer {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            cursor: grab;
+            background-color: #f4fbff;
+            background-image:
+                linear-gradient(to right, rgba(154, 217, 245, 0.3) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(154, 217, 245, 0.3) 1px, transparent 1px);
+            background-size: 14px 14px;
+        }
+        #globe3dContainer:active {
+            cursor: grabbing;
+        }
+
+        /* 바탕화면 자유 배치(Floating & Draggable) 윈도우 스타일 */
+        .desktop-stage {
+            position: relative;
+            width: 100%;
+            margin: 0 auto;
+        }
+        @media (min-width: 1024px) {
+            .desktop-stage {
+                min-height: 680px;
+            }
+            .floating-win {
+                position: absolute;
+            }
+        }
+        .draggable-handle {
+            cursor: move;
+            user-select: none;
+        }
+
+        /* 옛날 파스텔 핑크 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff0f5;
+            border-left: 1px solid #d982a3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffb3cf;
+            border: 1.5px solid #9c5b74;
+            border-radius: 3px;
+            box-shadow: inset 1px 1px 0 #ffffff;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff8fb8;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.88); }
+        }
+        .twinkle {
+            animation: twinkle 1.8s infinite ease-in-out;
+        }
+        .twinkle-delay {
+            animation: twinkle 1.8s infinite ease-in-out 0.9s;
+        }
+
+        .pixel-banner-88 {
+            width: 88px;
+            height: 31px;
+            border: 1.5px solid #9c5b74;
+            image-rendering: pixelated;
+            font-size: 9px;
+            line-height: 1.1;
+        }
+    </style>
+</head>
+<body class="min-h-screen pt-3 pb-14 px-3 sm:px-5 overflow-x-hidden flex flex-col">
+
+    <!-- ========================================================== -->
+    <!-- Y2K 파스텔 핑크 OS 바탕화면 공간 (전체 화면 폭 사용)          -->
+    <!-- ========================================================== -->
+    <div class="w-full space-y-2">
+
+        <!-- 1. 바탕화면 상단: 스티커 필기체 로고 타이틀 -->
+        <header class="pt-0 pb-1 flex flex-col items-center text-center relative">
+            <div class="flex items-center justify-center gap-2 sm:gap-4 my-0.5">
+                <span class="text-2xl sm:text-4xl text-[#ff699f] twinkle select-none" style="text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #9c5b74;">★</span>
+                <h1 class="mega-shrine-title select-none">
+                    My Little Web Shrine
+                </h1>
+                <span class="text-2xl sm:text-4xl text-[#ff699f] twinkle-delay select-none" style="text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #9c5b74;">★</span>
+            </div>
+        </header>
+
+        <!-- ========================================================== -->
+        <!-- 2. 화면 맨 왼쪽 아이콘 줄 + 메인 브라우저 창 + 우측 부가 창 -->
+        <!-- ========================================================== -->
+        <div id="desktopStage" class="desktop-stage space-y-5 lg:space-y-0 pt-1 pb-4">
+
+            <!-- [바탕화면 맨 왼쪽 끝 세로 아이콘 바] -->
+            <nav aria-label="바탕화면 바로가기" class="flex flex-row flex-wrap justify-center lg:flex-col lg:items-start gap-3 lg:gap-4 lg:w-[92px] lg:pt-1">
+                <!-- 아이콘 1: About.txt -->
+                <button onclick="switchMainTab('about')" class="desktop-icon-btn w-[84px]">
+                    <svg viewBox="0 0 32 32" class="w-9 h-9 drop-shadow-[1px_2px_0_#9c5b74]">
+                        <rect x="4" y="5" width="24" height="22" rx="2" fill="#fff7fa" stroke="#9c5b74" stroke-width="2"/>
+                        <rect x="4" y="5" width="24" height="6" fill="#ffb8d2" stroke="#9c5b74" stroke-width="2"/>
+                        <line x1="8" y1="16" x2="24" y2="16" stroke="#d982a3" stroke-width="2"/>
+                        <line x1="8" y1="21" x2="19" y2="21" stroke="#d982a3" stroke-width="2"/>
+                    </svg>
+                    <span class="desktop-icon-label">About.txt</span>
+                </button>
+
+                <!-- 아이콘 2: Web_Archive (폴더) -->
+                <button onclick="selectCategory('전체'); switchMainTab('archive');" class="desktop-icon-btn w-[84px]">
+                    <svg viewBox="0 0 32 32" class="w-9 h-9 drop-shadow-[1px_2px_0_#9c5b74]">
+                        <path d="M3 9 L12 9 L15 12 L29 12 L29 26 L3 26 Z" fill="#ffd6e5" stroke="#9c5b74" stroke-width="2"/>
+                        <rect x="3" y="13" width="26" height="13" fill="#ffe8f1" stroke="#9c5b74" stroke-width="2"/>
+                        <text x="16" y="22" text-anchor="middle" font-size="8" fill="#c93b70" font-weight="bold">★</text>
+                    </svg>
+                    <span class="desktop-icon-label">Web_Archive</span>
+                </button>
+
+                <!-- 아이콘 3: Random_Surf.exe -->
+                <button onclick="selectRandomSite()" class="desktop-icon-btn w-[84px]">
+                    <svg viewBox="0 0 32 32" class="w-9 h-9 drop-shadow-[1px_2px_0_#5f89a3]">
+                        <circle cx="16" cy="16" r="10" fill="#ffd6e5" stroke="#9c5b74" stroke-width="2"/>
+                        <ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-28 16 16)" fill="none" stroke="#6ec6f0" stroke-width="2.5"/>
+                        <text x="16" y="20" text-anchor="middle" font-size="11" fill="#5f89a3" font-weight="bold">e</text>
+                    </svg>
+                    <span class="desktop-icon-label">Random_Surf</span>
+                </button>
+
+                <!-- 아이콘 4: Owner_Login.key -->
+                <button onclick="openAdminModal()" class="desktop-icon-btn w-[84px]">
+                    <svg viewBox="0 0 32 32" class="w-9 h-9 drop-shadow-[1px_2px_0_#9c5b74]">
+                        <rect x="5" y="6" width="22" height="16" rx="2" fill="#fff0f5" stroke="#9c5b74" stroke-width="2"/>
+                        <rect x="8" y="9" width="16" height="10" fill="#bde6fa" stroke="#9c5b74" stroke-width="1.5"/>
+                        <rect x="3" y="22" width="26" height="5" rx="1" fill="#ffd6e5" stroke="#9c5b74" stroke-width="2"/>
+                    </svg>
+                    <span id="navOwnerBtn" class="desktop-icon-label">Owner_Login</span>
+                </button>
+            </nav>
+
+            <!-- [큼직하고 시원한 메인 브라우저 창 (About 내용이 절대 가려지지 않게 좌측 영역에 배치)] -->
+            <main id="win-browser" class="floating-win w-full lg:w-[820px] xl:w-[890px] lg:left-[104px] lg:top-[6px] z-20 space-y-2.5">
+                
+                <!-- 주인장 전용 편집 툴바 창 -->
+                <div id="ownerControlBar" class="hidden os-window bg-[#fff7fa] p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-1.5 font-bold text-[#c93b70]">
+                        <span>♛</span>
+                        <span>ADMIN_MODE.EXE</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="openSiteModal()" class="pixel-btn pixel-btn-pink px-3 py-1 font-bold flex items-center gap-1">
+                            <span>＋</span>
+                            <span>새 사이트 등록</span>
+                        </button>
+                        <button onclick="openFolderModal()" class="pixel-btn px-2.5 py-1 font-bold">
+                            <span>▣ +폴더</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 메인 웹 브라우저 창 프레임 -->
+                <div class="os-window">
+                    <!-- 브라우저 상단 타이틀 바 -->
+                    <div class="os-titlebar draggable-handle text-xs">
+                        <div class="flex items-center gap-1.5 truncate">
+                            <span class="px-1 bg-white border border-[#9c5b74] rounded text-[10px] text-[#3b82b6] font-bold">e</span>
+                            <span id="browserWindowTitle" class="truncate">My Little Web Shrine - Internet Explorer</span>
+                        </div>
+                        <div class="win-ctrl-group">
+                            <span class="win-ctrl-btn">_</span>
+                            <span class="win-ctrl-btn">□</span>
+                            <span class="win-ctrl-btn">×</span>
+                        </div>
+                    </div>
+
+                    <!-- 브라우저 상단 메뉴 & 주소창 (진짜 IE 스타일) -->
+                    <div class="bg-[#fff3f8] border-b-2 border-[#9c5b74] px-3 py-2 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="switchMainTab('about')" class="pixel-btn px-2.5 py-0.5 font-bold">⌂ About</button>
+                                <button onclick="selectCategory('전체'); switchMainTab('archive');" class="pixel-btn px-2.5 py-0.5 font-bold">▣ Archive</button>
+                                <button onclick="selectRandomSite()" class="pixel-btn px-2.5 py-0.5 font-bold">↻ Random</button>
+                            </div>
+                            <span id="archiveResultBadge" class="px-2 py-0.5 bg-white border border-[#d982a3] rounded text-[10px] font-bold text-[#9e3d63]">READY</span>
+                        </div>
+                        <div class="browser-address-bar">
+                            <span class="font-bold text-[#c93b70] shrink-0">Address</span>
+                            <span id="browserAddressText" class="font-mono truncate flex-1 text-[#593b47]">http://www.my-little-web-shrine.net/about.html</span>
+                            <span class="px-1.5 py-0.2 bg-[#ffe0ec] border border-[#b5748d] rounded text-[10px] text-[#6e2d47] font-bold shrink-0">Go</span>
+                        </div>
+                    </div>
+
+                    <!-- 브라우저 내부 2단 분할: [좌측: Folders 탐색기 사이드바] + [우측: 메인 뷰포트] -->
+                    <div class="flex flex-col md:flex-row min-h-[430px]">
+                        
+                        <!-- 왼쪽: 통합 폴더 탐색기 패널 (C:\Folders) -->
+                        <aside class="w-full md:w-[215px] shrink-0 bg-[#fff8fb] border-b-2 md:border-b-0 md:border-r-2 border-[#d982a3] flex flex-col justify-between">
+                            <div>
+                                <div class="px-2.5 py-1.5 bg-[#ffe6f0] border-b border-[#e092b0] flex items-center justify-between text-[11px] font-bold text-[#6e2d47]">
+                                    <span>▣ Folders</span>
+                                    <button id="addFolderBtn" onclick="openFolderModal()" class="hidden pixel-btn px-1.5 py-0 text-[10px]">+추가</button>
+                                </div>
+                                <div class="p-2 text-xs space-y-1">
+                                    <button 
+                                        onclick="selectCategory('전체'); switchMainTab('archive');" 
+                                        id="cat-btn-전체"
+                                        class="w-full text-left px-2 py-1 rounded flex items-center justify-between bg-[#ffe0ec] font-bold text-[#c93b70]"
+                                    >
+                                        <span>✦ 전체_보물함</span>
+                                        <span id="count-전체" class="text-[11px] text-[#9e3d63]">(0)</span>
+                                    </button>
+                                    <div id="categoryList" class="space-y-1 pt-0.5 border-l-2 border-dotted border-[#e092b0] ml-2 pl-1.5">
+                                        <!-- JS로 폴더 트리 렌더링 -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 좌측 하단 미니 88x31 배너 -->
+                            <div class="p-2.5 border-t border-dotted border-[#e092b0] text-center space-y-1 hidden md:block">
+                                <div onclick="copyShareLink()" title="클릭해서 홈페이지 주소 복사하기" class="pixel-banner-88 mx-auto bg-[#ffd6e5] flex flex-col items-center justify-center cursor-pointer hover:scale-105 transition">
+                                    <span class="font-bold text-[#9e2a58] tracking-tighter">★ WEB SHRINE ★</span>
+                                    <span class="text-[8px] text-[#593b47]">click to link!</span>
+                                </div>
+                                <p class="text-[10px] text-[#8a566b]">배너 클릭 시 주소 복사</p>
+                            </div>
+                        </aside>
+
+                        <!-- 오른쪽: 메인 브라우저 뷰포트 (About 또는 Archive) -->
+                        <div class="flex-1 min-w-0 flex flex-col">
+                            
+                            <!-- 뷰 1: ABOUT (간결하고 깔끔한 첫 화면) -->
+                            <section id="tabAbout" class="inner-grid-paper flex-1 p-5 sm:p-7 flex flex-col items-center justify-center text-center space-y-4">
+                                <div class="os-window bg-white p-6 max-w-md w-full space-y-3">
+                                    <div class="text-sm font-bold text-[#ff699f]">★ ✦ ★</div>
+                                    <h2 class="text-base font-bold text-[#c93b70]">My Little Web Shrine</h2>
+                                    <p class="text-xs text-[#593b47] leading-relaxed">
+                                        웹 서핑 중 발견한 신기한 실험실, 라디오, 레트로 게임, 유용한 툴을 폴더별로 모아둔 개인 웹 보물창고입니다.
+                                    </p>
+                                    <div class="pt-2 flex flex-wrap items-center justify-center gap-2">
+                                        <button onclick="selectCategory('전체'); switchMainTab('archive');" class="pixel-btn pixel-btn-pink px-4 py-1.5 text-xs font-bold">
+                                            ▣ 아카이브 열기 →
+                                        </button>
+                                        <button onclick="selectRandomSite()" class="pixel-btn px-3.5 py-1.5 text-xs font-bold">
+                                            🎲 랜덤 서핑
+                                        </button>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] text-[#8a566b]">
+                                    ※ 왼쪽 <strong>Folders</strong>에서 카테고리를 바로 선택할 수 있어요!
+                                </p>
+                            </section>
+
+                            <!-- 뷰 2: ARCHIVE (사이트 목록) -->
+                            <section id="tabArchive" class="hidden flex-1 flex flex-col">
+                                <!-- 검색 및 정렬 바 -->
+                                <div class="p-2.5 bg-[#fff9fb] border-b border-dashed border-[#e092b0] flex flex-col sm:flex-row gap-2 text-xs">
+                                    <div class="relative flex-1">
+                                        <input 
+                                            type="text" 
+                                            id="searchInput" 
+                                            placeholder="사이트 이름, #태그 검색..." 
+                                            class="w-full pl-7 pr-6 py-1 bg-white border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
+                                        >
+                                        <span class="absolute left-2.5 top-1.5 text-xs text-[#c93b70] font-bold">⌕</span>
+                                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1 text-xs text-gray-400 hover:text-pink-600 font-bold">×</button>
+                                    </div>
+                                    <select id="sortSelect" onchange="renderSites()" class="px-2 py-1 bg-white border border-[#b5748d] rounded text-xs focus:outline-none">
+                                        <option value="newest">최신순</option>
+                                        <option value="oldest">오래된순</option>
+                                        <option value="title">이름순</option>
+                                    </select>
+                                </div>
+
+                                <!-- 아카이브 카드 스크롤 영역 -->
+                                <div class="inner-grid-paper flex-1 p-3 max-h-[370px] overflow-y-auto">
+                                    <div id="sitesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <!-- JS로 보물 카드 렌더링 -->
+                                    </div>
+                                    <div id="emptyState" class="hidden py-10 text-center space-y-2">
+                                        <p class="text-xs font-bold text-[#9e3d63]">조건에 맞는 보물 사이트가 없어요 (；´д｀)</p>
+                                        <button onclick="resetFilters()" class="pixel-btn px-3 py-1 text-xs">전체 보기</button>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- 브라우저 하단 상태 표시줄 -->
+                    <div class="bg-[#fff3f8] border-t-2 border-[#9c5b74] px-3 py-1 flex items-center justify-between text-[10px] text-[#7d495d]">
+                        <span id="currentArchiveTitle">Done :: About This Shrine</span>
+                        <span>Internet Zone | 100%</span>
+                    </div>
+                </div>
+            </main>
+
+            <!-- [부가 창 1 - 우측 상단 구석에 떠있는 3D 인터넷 로고 창 (Internet_Globe_3D.exe)] -->
+            <div id="win-globe" class="floating-win os-window w-full lg:w-[340px] lg:right-[8px] lg:top-[2px] z-30">
+                <div class="os-titlebar-sky draggable-handle text-xs">
+                    <span class="truncate">◈ Internet_Globe_3D.exe</span>
+                    <div class="win-ctrl-group">
+                        <span class="win-ctrl-btn">_</span>
+                        <span class="win-ctrl-btn">×</span>
+                    </div>
+                </div>
+                <div id="globe3dContainer" title="마우스로 드래그해서 3D 인터넷 로고를 돌려보세요!"></div>
+                <div class="bg-[#edf8ff] border-t border-[#89b8d4] px-2.5 py-1 flex items-center justify-between text-[10px] text-[#2c5570]">
+                    <span class="flex items-center gap-1 font-bold">
+                        <span class="inline-block w-2 h-2 rounded-full bg-[#4eb8e8]"></span>
+                        WWW CONNECTED
+                    </span>
+                    <span>드래그로 회전 ↻</span>
+                </div>
+            </div>
+
+            <!-- [부가 창 2 - 우측 중단 구석에 겹쳐 배치된 System_Info.exe 창 (크기 확대)] -->
+            <div id="win-sysinfo" class="floating-win os-window w-full lg:w-[295px] lg:right-[24px] lg:top-[265px] z-25">
+                <div class="os-titlebar draggable-handle text-xs">
+                    <span class="truncate">♡ System_Info.exe</span>
+                    <div class="win-ctrl-group">
+                        <span class="win-ctrl-btn">_</span>
+                        <span class="win-ctrl-btn">×</span>
+                    </div>
+                </div>
+                <div class="p-3.5 text-xs space-y-2 bg-[#fffdfd]">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[#8a566b] font-bold">Online Since:</span>
+                        <span id="siteOpenedDate" class="px-2 py-0.5 bg-[#fffbe6] border border-[#d9b854] rounded font-mono font-bold text-[#8a6a14]">
+                            2026.12.07
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[#8a566b] font-bold">Running Days:</span>
+                        <span id="siteRunningDays" class="px-2 py-0.5 bg-[#edf8ff] border border-[#7cb8db] rounded font-mono font-bold text-[#2c668c]">
+                            D+1일째
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[#8a566b] font-bold">Visitors:</span>
+                        <span id="hitCounterDisplay" class="px-2 py-0.5 bg-[#fff0f5] border border-[#d982a3] rounded font-mono font-bold text-[#c93b70]">
+                            ♥ 000001
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[#8a566b] font-bold">Saved Links:</span>
+                        <span id="sidebarTotalSites" class="px-2 py-0.5 bg-[#edfff5] border border-[#6ec498] rounded font-mono font-bold text-[#28754e]">
+                            ✦ 0개
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- [부가 창 3 - 우측 하단 구석에 떠있는 방명록 창 (크기 확대)] -->
+            <div id="win-guestbook" class="floating-win os-window w-full lg:w-[325px] lg:right-[6px] lg:top-[445px] z-30">
+                <div class="os-titlebar draggable-handle text-xs">
+                    <span>❝❞ Guestbook.exe</span>
+                    <div class="win-ctrl-group">
+                        <span class="win-ctrl-btn">_</span>
+                        <span class="win-ctrl-btn">×</span>
+                    </div>
+                </div>
+                <div class="p-3.5 space-y-2.5 text-xs">
+                    <form onsubmit="handleGuestbookSubmit(event)" class="space-y-2">
+                        <input 
+                            type="text" 
+                            id="gbNameInput" 
+                            maxlength="12" 
+                            required 
+                            placeholder="닉네임 (예: 지나가던친구)" 
+                            class="w-full px-2.5 py-1.5 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
+                        >
+                        <div class="flex gap-1.5">
+                            <input 
+                                type="text" 
+                                id="gbMsgInput" 
+                                maxlength="60" 
+                                required 
+                                placeholder="방명록 한 줄 남기기 ♡" 
+                                class="flex-1 min-w-0 px-2.5 py-1.5 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
+                            >
+                            <button type="submit" class="pixel-btn pixel-btn-pink px-3 py-1.5 font-bold shrink-0">등록</button>
+                        </div>
+                    </form>
+                    <div id="guestbookList" class="max-h-36 overflow-y-auto space-y-2 pt-2 border-t border-dotted border-[#e092b0]">
+                        <!-- JS로 방명록 렌더링 -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 클래식 윈도우 Start 팝업 메뉴 (Start 버튼 클릭 시 표시)       -->
+    <!-- ========================================================== -->
+    <div id="startMenuPopup" class="hidden fixed bottom-10 left-2 z-50 os-window w-60 overflow-hidden shadow-2xl">
+        <div class="flex">
+            <!-- 좌측 세로 OS 로고 바 -->
+            <div class="w-7 bg-[#ff8cb8] border-r border-[#9c5b74] flex items-end justify-center py-2 select-none">
+                <span class="text-[10px] font-bold text-white tracking-widest" style="writing-mode: vertical-rl; transform: rotate(180deg); text-shadow: 1px 1px 0 #9c5b74;">
+                    SHRINE OS 98
+                </span>
+            </div>
+            <!-- 우측 내비게이션 메뉴 항목 -->
+            <div class="flex-1 bg-[#fffafd] p-1.5 space-y-1 text-xs">
+                <button onclick="switchMainTab('about'); closeStartMenu();" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
+                    <span>⌂</span><span>About.txt (홈페이지 소개)</span>
+                </button>
+                <button onclick="selectCategory('전체'); switchMainTab('archive'); closeStartMenu();" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
+                    <span>▣</span><span>Web_Archive (전체 보물함)</span>
+                </button>
+                <button onclick="selectRandomSite(); closeStartMenu();" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
+                    <span>🎲</span><span>Random_Surf.exe (랜덤 서핑)</span>
+                </button>
+                <button onclick="focusWindow('win-globe'); closeStartMenu();" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
+                    <span>◈</span><span>Internet_Globe_3D.exe</span>
+                </button>
+                <button onclick="focusWindow('win-guestbook'); closeStartMenu();" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
+                    <span>❝❞</span><span>Guestbook.exe (방명록)</span>
+                </button>
+                <div class="border-t border-dashed border-[#e092b0] my-1"></div>
+                <button onclick="copyShareLink(); closeStartMenu();" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#ffe0ec] text-[#8a566b] font-bold flex items-center gap-2">
+                    <span>♡</span><span>홈페이지 주소 복사하기</span>
+                </button>
+                <button onclick="openAdminModal(); closeStartMenu();" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#ffe0ec] text-[#c93b70] font-bold flex items-center gap-2">
+                    <span>♛</span><span>Owner_Login.key</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 하단 클래식 OS 작업 표시줄 (화면 맨 아래 끝에 꽉 차게 고정!)  -->
+    <!-- ========================================================== -->
+    <footer class="fixed bottom-0 left-0 right-0 z-40 border-t-2 border-[#9c5b74] px-3 py-1.5 bg-[#ffd9e8] shadow-[inset_0_1px_0_#ffffff] flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-2">
+            <button id="startMenuBtn" onclick="toggleStartMenu(event)" class="pixel-btn pixel-btn-pink px-2.5 py-0.5 font-bold flex items-center gap-1">
+                <span>★</span>
+                <span>Start</span>
+            </button>
+            <span class="hidden sm:inline-block px-2 py-0.5 bg-white border border-[#b5748d] rounded text-[#6e2d47] font-bold shadow-[inset_1px_1px_0_#ffe6f0]">
+                ▣ My Little Web Shrine OS
+            </span>
+        </div>
+        <div class="flex items-center gap-2">
+            <span id="footerAuthStatus" class="text-[#7d495d] font-bold">모드: 방문자 (읽기 전용)</span>
+            <span id="taskbarClock" class="px-2 py-0.5 bg-white border border-[#b5748d] rounded font-mono font-bold text-[#6e2d47]">12:00 PM</span>
+        </div>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- 모달 1: 새 사이트 등록 / 수정 (주인장 전용)                 -->
+    <!-- ========================================================== -->
+    <div id="siteModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-3">
+        <div class="os-window max-w-md w-full shadow-xl">
+            <div class="os-titlebar text-xs">
+                <span id="modalTitle">✦ 새 보물 사이트 등록하기</span>
+                <button onclick="closeSiteModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
+            </div>
+
+            <form id="siteForm" onsubmit="handleSiteSubmit(event)" class="p-4 space-y-3 text-xs bg-[#fffdfd]">
+                <input type="hidden" id="editSiteId">
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#6e2d47]">사이트 주소 (URL) <span class="text-pink-600">*</span></label>
+                    <input type="url" id="siteUrl" required placeholder="https://neal.fun" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#6e2d47]">사이트 이름 <span class="text-pink-600">*</span></label>
+                    <input type="text" id="siteTitle" required placeholder="예: Neal.fun - 신기한 웹 실험실" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#6e2d47]">폴더 (카테고리) <span class="text-pink-600">*</span></label>
+                    <select id="siteCategory" required class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#6e2d47]">주인장 한 줄 코멘트 <span class="text-pink-600">*</span></label>
+                    <textarea id="siteDesc" rows="3" required placeholder="이 사이트가 왜 재밌는지 메모를 남겨주세요 ♡" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f] resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#6e2d47]">해시태그 (쉼표로 구분)</label>
+                    <input type="text" id="siteTags" placeholder="예: 레트로, 시간순삭, 무료툴, 추천" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2 border-t border-dashed border-[#e092b0]">
+                    <button type="button" onclick="closeSiteModal()" class="pixel-btn px-3.5 py-1.5">취소</button>
+                    <button type="submit" id="saveSiteBtn" class="pixel-btn pixel-btn-pink px-4 py-1.5 font-bold">저장하기 ♡</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 모달 2: 새 폴더 만들기 (주인장 전용)                        -->
+    <!-- ========================================================== -->
+    <div id="folderModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-3">
+        <div class="os-window max-w-sm w-full shadow-xl">
+            <div class="os-titlebar text-xs">
+                <span>▣ 새 폴더(카테고리) 만들기</span>
+                <button onclick="closeFolderModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
+            </div>
+            <form onsubmit="handleFolderSubmit(event)" class="p-4 space-y-3 text-xs bg-[#fffdfd]">
+                <div>
+                    <label class="block font-bold mb-1 text-[#6e2d47]">새 폴더 이름</label>
+                    <input type="text" id="newFolderName" required maxlength="18" placeholder="예: 픽셀_아트워크" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#e092b0]">
+                    <button type="button" onclick="closeFolderModal()" class="pixel-btn px-3 py-1">취소</button>
+                    <button type="submit" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">만들기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 모달 3: 삭제 확인 모달                                      -->
+    <!-- ========================================================== -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-3">
+        <div class="os-window max-w-sm w-full shadow-xl">
+            <div class="os-titlebar text-xs">
+                <span>× 보물 삭제 확인</span>
+                <button onclick="closeDeleteModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
+            </div>
+            <div class="p-4 text-xs bg-[#fffdfd] space-y-3">
+                <p id="deleteTargetTitle" class="font-bold text-[#9e3d63]">이 사이트를 목록에서 삭제할까요?</p>
+                <p class="text-[#8a566b]">삭제하면 방문자 화면에서도 즉시 사라집니다.</p>
+                <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#e092b0]">
+                    <button onclick="closeDeleteModal()" class="pixel-btn px-3 py-1">취소</button>
+                    <button onclick="confirmDeleteSite()" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">삭제하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 모달 4: 주인장(관리자) 비밀번호 설정 & 로그인               -->
+    <!-- ========================================================== -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-3">
+        <div class="os-window max-w-md w-full shadow-xl">
+            <div class="os-titlebar text-xs">
+                <span>◈ Owner_Login.exe (주인장 인증)</span>
+                <button onclick="closeAdminModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
+            </div>
+            <div id="adminModalBody" class="p-4 text-xs bg-[#fffdfd] space-y-3">
+            </div>
+        </div>
+    </div>
+
+    <!-- 레트로 윈도우 알림 토스트 -->
+    <div id="toastContainer" class="fixed bottom-12 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Firebase SDK & 3D 지구본 & 애플리케이션 로직 -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            signInWithCustomToken, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            doc, 
+            getDoc, 
+            setDoc, 
+            addDoc, 
+            updateDoc, 
+            deleteDoc, 
+            onSnapshot 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 0. Three.js 3D 복셀 인터넷 'e' 로고 (Internet_Globe_3D.exe)
+        // ==========================================
+        function initInternetGlobe3D() {
+            const container = document.getElementById('globe3dContainer');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const width = container.clientWidth || 336;
+            const height = container.clientHeight || 235;
+
+            const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 1000);
+            camera.position.set(0, 0.15, 5.2);
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.innerHTML = '';
+            container.appendChild(renderer.domElement);
+
+            // 부드러운 파스텔 3점 조명
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+            scene.add(ambientLight);
+            const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.45);
+            dirLight1.position.set(3, 5, 6);
+            scene.add(dirLight1);
+            const dirLight2 = new THREE.DirectionalLight(0xd9e8ff, 0.3);
+            dirLight2.position.set(-4, -2, -4);
+            scene.add(dirLight2);
+
+            const voxelGroup = new THREE.Group();
+            scene.add(voxelGroup);
+
+            // 온전하고 또렷한 'e' 픽셀 본체 (16x16)
+            const eGrid = [
+                ".....PPPPPP.....",
+                "...PPPPPPPPPP...",
+                "..PPPPPPPPPPPP..",
+                ".PPPPPPPPPPPPPP.",
+                ".PPPP......PPPP.",
+                "PPPP........PPPP",
+                "PPPP........PPPP",
+                "PPPPPPPPPPPPPPPP",
+                "PPPPPPPPPPPPPPPP",
+                "PPPP............",
+                "PPPP............",
+                ".PPPP......PPPP.",
+                ".PPPPPPPPPPPPPP.",
+                "..PPPPPPPPPPPP..",
+                "...PPPPPPPPPP...",
+                ".....PPPPPP....."
+            ];
+
+            const voxelSize = 0.135;
+
+            // 앞면/뒷면/옆면 색상을 다르게 입혀 픽셀 입체감 강조
+            const pinkFront = new THREE.MeshLambertMaterial({ color: 0xffb8d6 });
+            const pinkSide  = new THREE.MeshLambertMaterial({ color: 0xc8a2eb }); // 연보라 입체 테두리
+            const pinkMaterials = [pinkSide, pinkSide, pinkSide, pinkSide, pinkFront, pinkFront];
+
+            const blueFront = new THREE.MeshLambertMaterial({ color: 0x6ac5f7 });
+            const blueSide  = new THREE.MeshLambertMaterial({ color: 0x469cd4 });
+            const blueMaterials = [blueSide, blueSide, blueSide, blueSide, blueFront, blueFront];
+
+            const mintFront = new THREE.MeshLambertMaterial({ color: 0x8be8a8 });
+            const mintSide  = new THREE.MeshLambertMaterial({ color: 0x63c785 });
+            const mintMaterials = [mintSide, mintSide, mintSide, mintSide, mintFront, mintFront];
+
+            const pinkGeo = new THREE.BoxGeometry(voxelSize, voxelSize, voxelSize * 2.0);
+            const ringGeo = new THREE.BoxGeometry(voxelSize * 0.95, voxelSize * 0.95, voxelSize * 0.95);
+
+            // 1. 온전한 파스텔 핑크 'e' 본체 배치
+            const eOffsetX = (eGrid[0].length - 1) / 2;
+            const eOffsetY = (eGrid.length - 1) / 2;
+            for (let r = 0; r < eGrid.length; r++) {
+                for (let c = 0; c < eGrid[0].length; c++) {
+                    if (eGrid[r][c] !== 'P') continue;
+                    const mesh = new THREE.Mesh(pinkGeo, pinkMaterials);
+                    mesh.position.set((c - eOffsetX) * voxelSize, (eOffsetY - r) * voxelSize, 0);
+                    voxelGroup.add(mesh);
+                }
+            }
+
+            // 2. 'e' 둘레를 3D 공간에서 끊김 없이 한 바퀴 휘감아 도는 대각선 복셀 타원 궤도
+            const orbitGroup = new THREE.Group();
+            orbitGroup.rotation.z = 0.62;  // 대각선 기울기 (좌하단 -> 우상단)
+            orbitGroup.rotation.x = 0.32;  // 앞뒤 입체 기울기
+            voxelGroup.add(orbitGroup);
+
+            const placedKeys = new Set();
+            const steps = 160;
+            const rx = 1.68; // 'e' 본체와 부딪히지 않도록 넉넉하게 키운 가로 반지름
+            const rz = 0.92; // 'e' 앞뒤 두께를 여유 있게 감싸는 깊이 반지름
+
+            for (let i = 0; i < steps; i++) {
+                const theta = (i / steps) * Math.PI * 2;
+
+                const rawX = Math.cos(theta) * rx;
+                const rawZ = Math.sin(theta) * rz;
+
+                // 픽셀 계단 느낌이 살아나도록 복셀 격자 단위로 스냅
+                const gx = Math.round(rawX / voxelSize);
+                const gz = Math.round(rawZ / voxelSize);
+
+                // 바깥쪽 하늘색(B) 궤도 블록 (끊어짐 없이 360도 연결)
+                const keyB = `${gx},0,${gz}`;
+                if (!placedKeys.has(keyB)) {
+                    placedKeys.add(keyB);
+                    const meshB = new THREE.Mesh(ringGeo, blueMaterials);
+                    meshB.position.set(gx * voxelSize, 0, gz * voxelSize);
+                    orbitGroup.add(meshB);
+                }
+
+                // 안쪽 민트색(M) 포인트 궤도 블록 (앞쪽 아치 구간에 겹쳐 배치)
+                if (Math.sin(theta) > 0.05) {
+                    const innerX = Math.round((Math.cos(theta) * (rx - voxelSize * 1.0)) / voxelSize);
+                    const innerZ = Math.round((Math.sin(theta) * (rz - voxelSize * 0.85)) / voxelSize);
+                    const keyM = `${innerX},0,${innerZ}`;
+                    if (!placedKeys.has(keyM)) {
+                        placedKeys.add(keyM);
+                        const meshM = new THREE.Mesh(ringGeo, mintMaterials);
+                        meshM.position.set(innerX * voxelSize, 0, innerZ * voxelSize);
+                        orbitGroup.add(meshM);
+                    }
+                }
+            }
+
+            // 살짝 입체 각도로 기울여 배치
+            voxelGroup.rotation.x = 0.12;
+            voxelGroup.rotation.y = -0.22;
+
+            // 마우스 드래그로 3D 로고 회전 조작
+            let isDragging = false;
+            let prevX = 0;
+            let prevY = 0;
+
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                prevX = e.clientX;
+                prevY = e.clientY;
+            });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - prevX;
+                const dy = e.clientY - prevY;
+                voxelGroup.rotation.y += dx * 0.012;
+                voxelGroup.rotation.x += dy * 0.012;
+                prevX = e.clientX;
+                prevY = e.clientY;
+            });
+
+            // 터치 드래그 지원
+            container.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    prevX = e.touches[0].clientX;
+                    prevY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - prevX;
+                const dy = e.touches[0].clientY - prevY;
+                voxelGroup.rotation.y += dx * 0.012;
+                voxelGroup.rotation.x += dy * 0.012;
+                prevX = e.touches[0].clientX;
+                prevY = e.touches[0].clientY;
+            }, { passive: true });
+
+            // 창 크기 변경 대응
+            window.addEventListener('resize', () => {
+                const newW = container.clientWidth || 336;
+                const newH = container.clientHeight || 235;
+                camera.aspect = newW / newH;
+                camera.updateProjectionMatrix();
+                renderer.setSize(newW, newH);
+            });
+
+            // 느긋하고 부드러운 회전 애니메이션
+            function animate() {
+                requestAnimationFrame(animate);
+                if (!isDragging) {
+                    voxelGroup.rotation.y += 0.008;
+                }
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        // ==========================================
+        // 1. Firebase & 상태 관리 초기화
+        // ==========================================
+        const DEFAULT_CATEGORIES = ['웹_실험실', '라디오_음악', '유용한_툴', '레트로_게임', '영감_디자인'];
+        const DEFAULT_SITES = [
+            {
+                id: 'sample-1',
+                title: 'Neal.fun - 신기한 웹 실험실',
+                url: 'https://neal.fun',
+                category: '웹_실험실',
+                description: '심해 탐험부터 우주 엘리베이터, 비밀번호 만들기 게임까지 시간 순삭 웹 실험 모음!',
+                tags: ['시간순삭', '인터랙티브', '추천'],
+                createdAt: Date.now() - 86400000 * 3
+            },
+            {
+                id: 'sample-2',
+                title: 'Radio Garden - 전 세계 실시간 라디오',
+                url: 'https://radio.garden',
+                category: '라디오_음악',
+                description: '지구본을 빙글빙글 돌려서 지구 반대편 도시의 현지 라디오 방송을 실시간으로 들어보세요 ♪',
+                tags: ['지구본', '라디오', '감성'],
+                createdAt: Date.now() - 86400000 * 2
+            },
+            {
+                id: 'sample-3',
+                title: 'Windows 93 - 레트로 웹 OS 패러디',
+                url: 'https://www.windows93.net',
+                category: '레트로_게임',
+                description: '브라우저 안에서 부팅되는 90년대 감성 패러디 운영체제! 숨겨진 미니 프로그램이 가득해요.',
+                tags: ['Y2K', 'OS', '레트로'],
+                createdAt: Date.now() - 86400000
+            },
+            {
+                id: 'sample-4',
+                title: 'Photopea - 설치 없는 포토샵 웹 툴',
+                url: 'https://www.photopea.com',
+                category: '유용한_툴',
+                description: 'PSD 파일부터 픽셀 아트 편집까지 브라우저에서 바로 실행되는 만능 그래픽 에디터.',
+                tags: ['무료툴', '디자인', '편집'],
+                createdAt: Date.now() - 3600000 * 5
+            }
+        ];
+
+        const DEFAULT_GUESTBOOK = [
+            { id: 'gb-1', name: '사이버요정', message: '홈페이지 파스텔 핑크 OS 감성 너무 귀여워요 ♡', createdAt: '12/07' },
+            { id: 'gb-2', name: '웹서퍼', message: '3D 인터넷 e 로고 돌아가는 거 신기해서 한참 구경했어요!', createdAt: '12/07' }
+        ];
+
+        let state = {
+            sites: [...DEFAULT_SITES],
+            categories: [...DEFAULT_CATEGORIES],
+            guestbook: [...DEFAULT_GUESTBOOK],
+            selectedCategory: '전체',
+            isOwner: false,
+            adminPasscode: null,
+            deleteTargetId: null,
+            useFirebase: false,
+            db: null,
+            appId: 'default-app-id'
+        };
+
+        async function initAppStorage() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    state.db = getFirestore(app);
+                    state.appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        if (user) {
+                            state.useFirebase = true;
+                            bindFirestoreListeners();
+                        }
+                    });
+                } else {
+                    loadLocalFallback();
+                }
+            } catch (err) {
+                console.warn('Firestore 연결 대신 로컬 저장소 모드로 동작합니다:', err);
+                loadLocalFallback();
+            }
+        }
+
+        function loadLocalFallback() {
+            try {
+                const savedSites = localStorage.getItem('shrine_sites_v1');
+                const savedCats = localStorage.getItem('shrine_cats_v1');
+                const savedGb = localStorage.getItem('shrine_gb_v1');
+                const savedPass = localStorage.getItem('shrine_pass_v1');
+
+                if (savedSites) state.sites = JSON.parse(savedSites);
+                if (savedCats) state.categories = JSON.parse(savedCats);
+                if (savedGb) state.guestbook = JSON.parse(savedGb);
+                if (savedPass) state.adminPasscode = savedPass;
+
+                let hits = parseInt(localStorage.getItem('shrine_hits_v1') || '1', 10) + 1;
+                localStorage.setItem('shrine_hits_v1', String(hits));
+                document.getElementById('hitCounterDisplay').textContent = `♥ ${String(hits).padStart(6, '0')}`;
+            } catch (e) {
+                console.error(e);
+            }
+            renderAll();
+        }
+
+        function saveLocalFallback() {
+            try {
+                localStorage.setItem('shrine_sites_v1', JSON.stringify(state.sites));
+                localStorage.setItem('shrine_cats_v1', JSON.stringify(state.categories));
+                localStorage.setItem('shrine_gb_v1', JSON.stringify(state.guestbook));
+                if (state.adminPasscode) {
+                    localStorage.setItem('shrine_pass_v1', state.adminPasscode);
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function bindFirestoreListeners() {
+            const baseCol = (name) => collection(state.db, 'artifacts', state.appId, 'public', 'data', name);
+            const metaDoc = (name) => doc(state.db, 'artifacts', state.appId, 'public', 'data', 'meta', name);
+
+            onSnapshot(baseCol('sites'), (snap) => {
+                if (snap.empty) {
+                    DEFAULT_SITES.forEach(s => {
+                        const { id, ...rest } = s;
+                        setDoc(doc(baseCol('sites'), id), rest);
+                    });
+                } else {
+                    state.sites = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAll();
+                }
+            }, (err) => console.error(err));
+
+            onSnapshot(metaDoc('settings'), async (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.categories) state.categories = data.categories;
+                    if (data.adminPasscode) state.adminPasscode = data.adminPasscode;
+                } else {
+                    await setDoc(metaDoc('settings'), { categories: DEFAULT_CATEGORIES });
+                }
+                renderAll();
+            }, (err) => console.error(err));
+
+            onSnapshot(baseCol('guestbook'), (snap) => {
+                if (!snap.empty) {
+                    state.guestbook = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                }
+                renderGuestbook();
+            }, (err) => console.error(err));
+
+            getDoc(metaDoc('stats')).then(async (snap) => {
+                const nextHits = (snap.exists() ? (snap.data().hits || 1) : 1) + 1;
+                await setDoc(metaDoc('stats'), { hits: nextHits }, { merge: true });
+                document.getElementById('hitCounterDisplay').textContent = `♥ ${String(nextHits).padStart(6, '0')}`;
+            }).catch(() => {});
+        }
+
+        // ==========================================
+        // 2. UI 렌더링 함수들
+        // ==========================================
+        function renderAll() {
+            renderCategories();
+            renderSites();
+            renderUpdatesLog();
+            renderGuestbook();
+            updateStatsUI();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('sidebarTotalSites').textContent = `✦ ${state.sites.length}개`;
+            document.getElementById('count-전체').textContent = `(${state.sites.length})`;
+
+            const openedDate = new Date('2026-12-07T00:00:00');
+            const now = new Date();
+            const diffDays = Math.max(1, Math.floor((now - openedDate) / (1000 * 60 * 60 * 24)) + 1);
+            document.getElementById('siteRunningDays').textContent = `D+${diffDays}일째`;
+        }
+
+        function renderCategories() {
+            const listEl = document.getElementById('categoryList');
+            const selectEl = document.getElementById('siteCategory');
+
+            const allBtn = document.getElementById('cat-btn-전체');
+            if (state.selectedCategory === '전체') {
+                allBtn.className = 'w-full text-left px-2 py-1 rounded flex items-center justify-between bg-[#ffe0ec] font-bold text-[#c93b70]';
+            } else {
+                allBtn.className = 'w-full text-left px-2 py-1 rounded flex items-center justify-between hover:bg-[#fff0f5] text-[#593b47]';
+            }
+
+            listEl.innerHTML = state.categories.map(cat => {
+                const count = state.sites.filter(s => s.category === cat).length;
+                const isActive = state.selectedCategory === cat;
+                return `
+                    <button 
+                        onclick="selectCategory('${escapeHtml(cat)}'); switchMainTab('archive');"
+                        class="w-full text-left px-2 py-1 rounded flex items-center justify-between transition ${isActive ? 'bg-[#ffe0ec] font-bold text-[#c93b70]' : 'hover:bg-[#fff0f5] text-[#593b47]'}"
+                    >
+                        <span class="truncate">▣ ${escapeHtml(cat)}</span>
+                        <span class="text-[10px] text-[#8a566b]">(${count})</span>
+                    </button>
+                `;
+            }).join('');
+
+            selectEl.innerHTML = state.categories.map(cat => 
+                `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`
+            ).join('');
+        }
+
+        function renderSites() {
+            const container = document.getElementById('sitesContainer');
+            const emptyState = document.getElementById('emptyState');
+            const searchTerm = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const sortBy = document.getElementById('sortSelect').value;
+
+            let filtered = state.sites.filter(site => {
+                const matchCat = state.selectedCategory === '전체' || site.category === state.selectedCategory;
+                if (!matchCat) return false;
+                if (!searchTerm) return true;
+                const inTitle = (site.title || '').toLowerCase().includes(searchTerm);
+                const inDesc = (site.description || '').toLowerCase().includes(searchTerm);
+                const inTags = (site.tags || []).some(t => t.toLowerCase().includes(searchTerm));
+                return inTitle || inDesc || inTags;
+            });
+
+            if (sortBy === 'newest') {
+                filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            } else if (sortBy === 'oldest') {
+                filtered.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            } else if (sortBy === 'title') {
+                filtered.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'ko'));
+            }
+
+            document.getElementById('archiveResultBadge').textContent = `${filtered.length} ITEMS`;
+
+            if (filtered.length === 0) {
+                container.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            container.innerHTML = filtered.map(site => {
+                let domain = '';
+                try { domain = new URL(site.url).hostname.replace('www.', ''); } catch { domain = site.url; }
+                const tagsHtml = (site.tags || []).map(tag => 
+                    `<span onclick="searchByTag('${escapeHtml(tag)}')" class="cursor-pointer px-1.5 py-0.5 bg-[#fff0f5] hover:bg-[#ffd6e5] border border-[#e092b0] rounded text-[10px] text-[#9e3d63]">#${escapeHtml(tag)}</span>`
+                ).join('');
+
+                const adminBtns = state.isOwner ? `
+                    <div class="flex items-center gap-1 ml-2 shrink-0">
+                        <button onclick="openSiteModal('${site.id}')" class="pixel-btn px-2 py-0.5 text-[10px]">수정</button>
+                        <button onclick="openDeleteModal('${site.id}')" class="pixel-btn px-2 py-0.5 text-[10px] text-rose-600">삭제</button>
+                    </div>
+                ` : '';
+
+                return `
+                    <article class="site-shrine-card p-3 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-1.5 py-0.5 bg-[#edf8ff] border border-[#7cb8db] rounded text-[10px] font-bold text-[#2c668c]">
+                                        ▣ ${escapeHtml(site.category)}
+                                    </span>
+                                    <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-[#c93b70] hover:underline truncate">
+                                        ${escapeHtml(site.title)} ↗
+                                    </a>
+                                </div>
+                                <p class="text-[10px] font-mono text-[#8a566b] truncate mt-0.5">${escapeHtml(domain)}</p>
+                            </div>
+                            ${adminBtns}
+                        </div>
+
+                        <p class="text-xs text-[#593b47] leading-relaxed bg-[#fff9fb] p-2 rounded border border-dashed border-[#f2b8ce]">
+                            ${escapeHtml(site.description)}
+                        </p>
+
+                        <div class="flex items-center justify-between gap-2 pt-0.5">
+                            <div class="flex flex-wrap gap-1">${tagsHtml}</div>
+                            <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-pink px-2.5 py-0.5 text-[11px] font-bold shrink-0">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderUpdatesLog() {
+            // 간결한 OS 구성을 위해 별도 로그 위젯 제거 시 안전하게 스킵
+            const el = document.getElementById('updatesLogList');
+            if (!el) return;
+        }
+
+        function renderGuestbook() {
+            const listEl = document.getElementById('guestbookList');
+            listEl.innerHTML = state.guestbook.map(entry => `
+                <div class="bg-[#fff9fb] border border-[#f2b8ce] rounded p-1.5">
+                    <div class="flex items-center justify-between text-[10px]">
+                        <span class="font-bold text-[#c93b70]">♥ ${escapeHtml(entry.name)}</span>
+                        <span class="text-[#8a566b]">${escapeHtml(entry.createdAt || '오늘')}</span>
+                    </div>
+                    <p class="text-[#593b47] mt-0.5 break-words">${escapeHtml(entry.message)}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 3. 네비게이션 및 인터랙션 핸들러
+        // ==========================================
+        window.switchMainTab = function(tabName) {
+            const aboutEl = document.getElementById('tabAbout');
+            const archiveEl = document.getElementById('tabArchive');
+            const addrEl = document.getElementById('browserAddressText');
+            const statusEl = document.getElementById('currentArchiveTitle');
+
+            if (tabName === 'about') {
+                aboutEl.classList.remove('hidden');
+                archiveEl.classList.add('hidden');
+                addrEl.textContent = 'http://www.my-little-web-shrine.net/about.html';
+                statusEl.textContent = 'Done :: About This Shrine';
+            } else {
+                aboutEl.classList.add('hidden');
+                archiveEl.classList.remove('hidden');
+                const folderSlug = state.selectedCategory === '전체' ? 'all' : encodeURIComponent(state.selectedCategory);
+                addrEl.textContent = `http://www.my-little-web-shrine.net/archive/${folderSlug}/`;
+                statusEl.textContent = `Done :: C:\\Folders\\${state.selectedCategory}`;
+                renderSites();
+            }
+        };
+
+        window.selectCategory = function(cat) {
+            state.selectedCategory = cat;
+            renderCategories();
+            renderSites();
+        };
+
+        window.selectRandomSite = function() {
+            if (state.sites.length === 0) return;
+            const randomSite = state.sites[Math.floor(Math.random() * state.sites.length)];
+            showToast(`🎲 랜덤 추천: ${randomSite.title}`);
+            window.open(randomSite.url, '_blank', 'noopener,noreferrer');
+        };
+
+        window.searchByTag = function(tag) {
+            const input = document.getElementById('searchInput');
+            input.value = tag;
+            document.getElementById('clearSearchBtn').classList.remove('hidden');
+            switchMainTab('archive');
+            renderSites();
+        };
+
+        window.clearSearch = function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderSites();
+        };
+
+        window.resetFilters = function() {
+            state.selectedCategory = '전체';
+            clearSearch();
+            renderCategories();
+            renderSites();
+        };
+
+        window.copyShareLink = function() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('♡ 홈페이지 주소가 클립보드에 복사되었어요!');
+        };
+
+        // ==========================================
+        // 4. 주인장 인증 및 CRUD 모달 제어
+        // ==========================================
+        window.openAdminModal = function() {
+            const modal = document.getElementById('adminModal');
+            const body = document.getElementById('adminModalBody');
+
+            if (state.isOwner) {
+                body.innerHTML = `
+                    <p class="font-bold text-[#c93b70]">♛ 현재 주인장(관리자) 모드로 로그인되어 있습니다.</p>
+                    <p class="text-[#593b47]">로그아웃하면 방문자 읽기 전용 모드로 전환됩니다.</p>
+                    <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#e092b0]">
+                        <button onclick="closeAdminModal()" class="pixel-btn px-3 py-1">닫기</button>
+                        <button onclick="logoutOwner()" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">로그아웃</button>
+                    </div>
+                `;
+            } else if (!state.adminPasscode) {
+                body.innerHTML = `
+                    <p class="font-bold text-[#c93b70]">✦ 최초 주인장 비밀번호 설정</p>
+                    <p class="text-[#593b47]">앞으로 사이트를 등록·수정할 때 사용할 주인장 전용 비밀번호를 설정해주세요.</p>
+                    <form onsubmit="handleAdminSetup(event)" class="space-y-2.5 pt-1">
+                        <input type="password" id="setupPassInput" required minlength="4" placeholder="비밀번호 4자리 이상 입력" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded">
+                        <div class="flex justify-end gap-2">
+                            <button type="button" onclick="closeAdminModal()" class="pixel-btn px-3 py-1">취소</button>
+                            <button type="submit" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">설정 및 로그인</button>
+                        </div>
+                    </form>
+                `;
+            } else {
+                body.innerHTML = `
+                    <p class="font-bold text-[#c93b70]">◈ 주인장 비밀번호 입력</p>
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-2.5 pt-1">
+                        <input type="password" id="loginPassInput" required placeholder="주인장 비밀번호 입력" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded">
+                        <div class="flex justify-end gap-2">
+                            <button type="button" onclick="closeAdminModal()" class="pixel-btn px-3 py-1">취소</button>
+                            <button type="submit" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">로그인</button>
+                        </div>
+                    </form>
+                `;
+            }
+            modal.classList.remove('hidden');
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById('adminModal').classList.add('hidden');
+        };
+
+        window.handleAdminSetup = async function(e) {
+            e.preventDefault();
+            const pass = document.getElementById('setupPassInput').value.trim();
+            if (pass.length < 4) return;
+            state.adminPasscode = pass;
+            if (state.useFirebase) {
+                await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'meta', 'settings'), { adminPasscode: pass }, { merge: true });
+            } else {
+                saveLocalFallback();
+            }
+            setOwnerMode(true);
+            closeAdminModal();
+            showToast('♛ 주인장 비밀번호가 설정되었습니다!');
+        };
+
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            const pass = document.getElementById('loginPassInput').value.trim();
+            if (pass === state.adminPasscode) {
+                setOwnerMode(true);
+                closeAdminModal();
+                showToast('♛ 주인장님 환영합니다!');
+            } else {
+                showToast('× 비밀번호가 일치하지 않아요!');
+            }
+        };
+
+        window.logoutOwner = function() {
+            setOwnerMode(false);
+            closeAdminModal();
+            showToast('방문자 모드로 전환되었습니다.');
+        };
+
+        function setOwnerMode(active) {
+            state.isOwner = active;
+            document.getElementById('ownerControlBar').classList.toggle('hidden', !active);
+            document.getElementById('addFolderBtn').classList.toggle('hidden', !active);
+            document.getElementById('navOwnerBtn').textContent = active ? 'Admin_ON ★' : 'Owner_Login';
+            document.getElementById('footerAuthStatus').textContent = active ? '모드: 주인장 (편집 가능 ★)' : '모드: 방문자 (읽기 전용)';
+            renderSites();
+        }
+
+        window.openSiteModal = function(siteId = null) {
+            if (!state.isOwner) return;
+            const modal = document.getElementById('siteModal');
+            const titleEl = document.getElementById('modalTitle');
+            document.getElementById('siteForm').reset();
+            document.getElementById('editSiteId').value = siteId || '';
+
+            if (siteId) {
+                const target = state.sites.find(s => s.id === siteId);
+                if (target) {
+                    titleEl.textContent = '✎ 보물 사이트 정보 수정';
+                    document.getElementById('siteUrl').value = target.url;
+                    document.getElementById('siteTitle').value = target.title;
+                    document.getElementById('siteCategory').value = target.category;
+                    document.getElementById('siteDesc').value = target.description;
+                    document.getElementById('siteTags').value = (target.tags || []).join(', ');
+                }
+            } else {
+                titleEl.textContent = '✦ 새 보물 사이트 등록하기';
+                if (state.selectedCategory !== '전체') {
+                    document.getElementById('siteCategory').value = state.selectedCategory;
+                }
+            }
+            modal.classList.remove('hidden');
+        };
+
+        window.closeSiteModal = function() {
+            document.getElementById('siteModal').classList.add('hidden');
+        };
+
+        window.handleSiteSubmit = async function(e) {
+            e.preventDefault();
+            if (!state.isOwner) return;
+
+            const editId = document.getElementById('editSiteId').value;
+            const payload = {
+                url: document.getElementById('siteUrl').value.trim(),
+                title: document.getElementById('siteTitle').value.trim(),
+                category: document.getElementById('siteCategory').value,
+                description: document.getElementById('siteDesc').value.trim(),
+                tags: document.getElementById('siteTags').value
+                    .split(',')
+                    .map(t => t.trim().replace(/^#/, ''))
+                    .filter(Boolean)
+            };
+
+            if (editId) {
+                if (state.useFirebase) {
+                    await updateDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'sites', editId), payload);
+                } else {
+                    const idx = state.sites.findIndex(s => s.id === editId);
+                    if (idx !== -1) state.sites[idx] = { ...state.sites[idx], ...payload };
+                    saveLocalFallback();
+                    renderAll();
+                }
+                showToast('✎ 사이트 정보가 수정되었습니다!');
+            } else {
+                payload.createdAt = Date.now();
+                if (state.useFirebase) {
+                    await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'sites'), payload);
+                } else {
+                    state.sites.unshift({ id: 'site-' + Date.now(), ...payload });
+                    saveLocalFallback();
+                    renderAll();
+                }
+                showToast('✦ 새 보물 사이트가 등록되었습니다!');
+            }
+            closeSiteModal();
+        };
+
+        window.openFolderModal = function() {
+            if (!state.isOwner) return;
+            document.getElementById('newFolderName').value = '';
+            document.getElementById('folderModal').classList.remove('hidden');
+        };
+
+        window.closeFolderModal = function() {
+            document.getElementById('folderModal').classList.add('hidden');
+        };
+
+        window.handleFolderSubmit = async function(e) {
+            e.preventDefault();
+            if (!state.isOwner) return;
+            const name = document.getElementById('newFolderName').value.trim().replace(/\s+/g, '_');
+            if (!name || state.categories.includes(name)) {
+                showToast('이미 존재하는 폴더 이름이에요!');
+                return;
+            }
+            state.categories.push(name);
+            if (state.useFirebase) {
+                await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'meta', 'settings'), { categories: state.categories }, { merge: true });
+            } else {
+                saveLocalFallback();
+                renderCategories();
+            }
+            closeFolderModal();
+            showToast(`▣ [${name}] 폴더가 생성되었습니다!`);
+        };
+
+        window.openDeleteModal = function(siteId) {
+            if (!state.isOwner) return;
+            state.deleteTargetId = siteId;
+            const target = state.sites.find(s => s.id === siteId);
+            document.getElementById('deleteTargetTitle').textContent = target ? `[${target.title}] 항목을 삭제할까요?` : '이 사이트를 삭제할까요?';
+            document.getElementById('deleteModal').classList.remove('hidden');
+        };
+
+        window.closeDeleteModal = function() {
+            state.deleteTargetId = null;
+            document.getElementById('deleteModal').classList.add('hidden');
+        };
+
+        window.confirmDeleteSite = async function() {
+            if (!state.isOwner || !state.deleteTargetId) return;
+            const targetId = state.deleteTargetId;
+            if (state.useFirebase) {
+                await deleteDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'sites', targetId));
+            } else {
+                state.sites = state.sites.filter(s => s.id !== targetId);
+                saveLocalFallback();
+                renderAll();
+            }
+            closeDeleteModal();
+            showToast('× 사이트가 삭제되었습니다.');
+        };
+
+        window.handleGuestbookSubmit = async function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('gbNameInput');
+            const msgInput = document.getElementById('gbMsgInput');
+            const now = new Date();
+            const dateStr = `${now.getMonth() + 1}/${String(now.getDate()).padStart(2, '0')}`;
+
+            const newEntry = {
+                name: nameInput.value.trim(),
+                message: msgInput.value.trim(),
+                createdAt: dateStr,
+                timestamp: Date.now()
+            };
+
+            if (state.useFirebase) {
+                await addDoc(collection(state.db, 'artifacts', state.appId, 'public', 'data', 'guestbook'), newEntry);
+            } else {
+                state.guestbook.unshift({ id: 'gb-' + Date.now(), ...newEntry });
+                saveLocalFallback();
+                renderGuestbook();
+            }
+
+            nameInput.value = '';
+            msgInput.value = '';
+            showToast('♡ 방명록이 등록되었어요!');
+        };
+
+        // ==========================================
+        // 5. 유틸리티 & 시계 & 부팅
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'os-window px-3 py-2 text-xs font-bold text-[#6e2d47] bg-[#fff5f9] shadow-lg';
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s';
+                setTimeout(() => toast.remove(), 260);
+            }, 2400);
+        }
+
+        function updateTaskbarClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12 || 12;
+            const clockEl = document.getElementById('taskbarClock');
+            if (clockEl) clockEl.textContent = `${hours}:${mins} ${ampm}`;
+        }
+
+        // Start 시작 메뉴 토글 & 바깥 클릭 시 닫기
+        window.toggleStartMenu = function(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('startMenuPopup');
+            menu.classList.toggle('hidden');
+        };
+
+        window.closeStartMenu = function() {
+            const menu = document.getElementById('startMenuPopup');
+            if (menu) menu.classList.add('hidden');
+        };
+
+        window.focusWindow = function(winId) {
+            const win = document.getElementById(winId);
+            if (!win) return;
+            win.style.zIndex = 45;
+            win.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('startMenuPopup');
+            const btn = document.getElementById('startMenuBtn');
+            if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', !e.target.value);
+            renderSites();
+        });
+
+        // 바탕화면 창 드래그 이동 및 클릭 시 맨 앞으로 가져오기(z-index)
+        function initDraggableWindows() {
+            let topZ = 40;
+            const windows = document.querySelectorAll('.floating-win');
+
+            windows.forEach(win => {
+                win.addEventListener('mousedown', () => {
+                    topZ += 1;
+                    win.style.zIndex = topZ;
+                });
+
+                const handle = win.querySelector('.draggable-handle');
+                if (!handle) return;
+
+                let isWinDragging = false;
+                let startX = 0;
+                let startY = 0;
+                let startLeft = 0;
+                let startTop = 0;
+
+                handle.addEventListener('mousedown', (e) => {
+                    if (window.innerWidth < 1024) return;
+                    if (e.target.closest('button')) return;
+                    isWinDragging = true;
+                    topZ += 1;
+                    win.style.zIndex = topZ;
+
+                    const stageRect = document.getElementById('desktopStage').getBoundingClientRect();
+                    const winRect = win.getBoundingClientRect();
+                    startLeft = winRect.left - stageRect.left;
+                    startTop = winRect.top - stageRect.top;
+                    startX = e.clientX;
+                    startY = e.clientY;
+
+                    win.style.right = 'auto';
+                    win.style.left = startLeft + 'px';
+                    win.style.top = startTop + 'px';
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!isWinDragging) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    win.style.left = (startLeft + dx) + 'px';
+                    win.style.top = Math.max(-20, startTop + dy) + 'px';
+                });
+
+                window.addEventListener('mouseup', () => {
+                    isWinDragging = false;
+                });
+            });
+        }
+
+        window.addEventListener('load', () => {
+            initInternetGlobe3D();
+            initDraggableWindows();
+            initAppStorage();
+            updateTaskbarClock();
+            setInterval(updateTaskbarClock, 15000);
+        });
+    </script>
+</body>
+</html>
