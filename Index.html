@@ -252,7 +252,7 @@
         /* 3D 캔버스 컨테이너 (컴팩트 높이) */
         #globe3dContainer {
             width: 100%;
-            height: 155px;
+            height: 140px;
             position: relative;
             cursor: grab;
             background-color: #f4fbff;
@@ -325,15 +325,15 @@
         }
     </style>
 </head>
-<body class="min-h-screen lg:h-screen lg:overflow-hidden pt-3 pb-12 px-3 sm:px-4 overflow-x-hidden flex flex-col">
+<body class="min-h-screen lg:h-screen lg:overflow-hidden pt-5 pb-12 px-3 sm:px-4 overflow-x-hidden flex flex-col">
 
     <!-- ========================================================== -->
     <!-- Y2K 파스텔 핑크 OS 바탕화면 공간 (한 화면 안에 깔끔하게 수납) -->
     <!-- ========================================================== -->
     <div class="w-full flex-1 flex flex-col min-h-0">
 
-        <!-- 1. 바탕화면 상단: 컴팩트 스티커 필기체 로고 타이틀 -->
-        <header class="pt-1 pb-2 flex flex-col items-center text-center relative shrink-0">
+        <!-- 1. 바탕화면 상단: 여유 있는 여백의 스티커 필기체 로고 타이틀 -->
+        <header class="pt-2 pb-4 flex flex-col items-center text-center relative shrink-0">
             <div class="flex items-center justify-center gap-2 sm:gap-3">
                 <span class="text-xl sm:text-3xl text-[#ff699f] twinkle select-none" style="text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #9c5b74;">★</span>
                 <h1 class="mega-shrine-title select-none">
@@ -538,7 +538,8 @@
             </main>
 
             <!-- [부가 창 1 - 우측 상단 3D 인터넷 로고 창 (아담한 사이즈)] -->
-            <div id="win-globe" class="floating-win os-window w-full lg:w-[275px] lg:right-[10px] lg:top-[0px] z-30">
+            <!-- [부가 창 1 - 우측 상단 3D 인터넷 로고 창] -->
+            <div id="win-globe" class="floating-win os-window w-full lg:w-[270px] lg:right-[14px] lg:top-[-6px] z-30">
                 <div class="os-titlebar-sky draggable-handle text-[11px]">
                     <span class="truncate">Internet_Globe_3D.exe</span>
                     <div class="win-ctrl-group">
@@ -546,18 +547,17 @@
                         <span class="win-ctrl-btn">×</span>
                     </div>
                 </div>
-                <div id="globe3dContainer" title="마우스로 드래그해서 3D 인터넷 로고를 돌려보세요!"></div>
+                <div id="globe3dContainer"></div>
                 <div class="bg-[#edf8ff] border-t border-[#89b8d4] px-2 py-0.5 flex items-center justify-between text-[10px] text-[#2c5570]">
                     <span class="flex items-center gap-1 font-bold">
                         <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#4eb8e8]"></span>
                         WWW CONNECTED
                     </span>
-                    <span>드래그 회전</span>
                 </div>
             </div>
 
-            <!-- [부가 창 2 - 우측 중단 System_Info.exe 창 (타이틀바가 가려지지 않도록 간격 조정)] -->
-            <div id="win-sysinfo" class="floating-win os-window w-full lg:w-[255px] lg:right-[24px] lg:top-[198px] z-25">
+            <!-- [부가 창 2 - 우측 중단 System_Info.exe 창] -->
+            <div id="win-sysinfo" class="floating-win os-window w-full lg:w-[255px] lg:right-[26px] lg:top-[176px] z-25">
                 <div class="os-titlebar draggable-handle text-[11px]">
                     <span class="truncate">System_Info.exe</span>
                     <div class="win-ctrl-group">
@@ -565,7 +565,7 @@
                         <span class="win-ctrl-btn">×</span>
                     </div>
                 </div>
-                <div class="p-2.5 text-[11px] space-y-1.5 bg-[#fffdfd]">
+                <div class="p-2 text-[11px] space-y-1 bg-[#fffdfd]">
                     <div class="flex items-center justify-between">
                         <span class="text-[#8a566b] font-bold">Online Since:</span>
                         <span id="siteOpenedDate" class="px-1.5 py-0.2 bg-[#fffbe6] border border-[#d9b854] rounded font-mono font-bold text-[#8a6a14]">
@@ -593,8 +593,8 @@
                 </div>
             </div>
 
-            <!-- [부가 창 3 - 우측 하단 방명록 창 (작업 표시줄 위 여유 있게 배치)] -->
-            <div id="win-guestbook" class="floating-win os-window w-full lg:w-[280px] lg:right-[8px] lg:top-[334px] z-30">
+            <!-- [부가 창 3 - 우측 하단 방명록 창 (더 넓고 시원하게 확대)] -->
+            <div id="win-guestbook" class="floating-win os-window w-full lg:w-[325px] lg:right-[10px] lg:top-[302px] z-30">
                 <div class="os-titlebar draggable-handle text-[11px]">
                     <span>Guestbook.exe</span>
                     <div class="win-ctrl-group">
@@ -602,29 +602,29 @@
                         <span class="win-ctrl-btn">×</span>
                     </div>
                 </div>
-                <div class="p-2.5 space-y-1.5 text-[11px]">
-                    <form onsubmit="handleGuestbookSubmit(event)" class="space-y-1">
+                <div class="p-3 space-y-2 text-xs">
+                    <form onsubmit="handleGuestbookSubmit(event)" class="space-y-1.5">
                         <input 
                             type="text" 
                             id="gbNameInput" 
                             maxlength="12" 
                             required 
                             placeholder="닉네임" 
-                            class="w-full px-2 py-0.5 bg-[#fff9fb] border border-[#b5748d] rounded text-[11px] focus:outline-none focus:border-[#ff699f]"
+                            class="w-full px-2.5 py-1 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
                         >
-                        <div class="flex gap-1">
+                        <div class="flex gap-1.5">
                             <input 
                                 type="text" 
                                 id="gbMsgInput" 
                                 maxlength="60" 
                                 required 
                                 placeholder="방명록 한 줄 남기기" 
-                                class="flex-1 min-w-0 px-2 py-0.5 bg-[#fff9fb] border border-[#b5748d] rounded text-[11px] focus:outline-none focus:border-[#ff699f]"
+                                class="flex-1 min-w-0 px-2.5 py-1 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
                             >
-                            <button type="submit" class="pixel-btn pixel-btn-pink px-2.5 py-0.5 font-bold shrink-0">등록</button>
+                            <button type="submit" class="pixel-btn pixel-btn-pink px-3 py-1 font-bold shrink-0">등록</button>
                         </div>
                     </form>
-                    <div id="guestbookList" class="max-h-20 overflow-y-auto space-y-1 pt-1 border-t border-dotted border-[#e092b0]">
+                    <div id="guestbookList" class="max-h-[145px] overflow-y-auto space-y-1.5 pt-1.5 border-t border-dotted border-[#e092b0]">
                         <!-- JS로 방명록 렌더링 -->
                     </div>
                 </div>
@@ -831,8 +831,8 @@
             if (!container || typeof THREE === 'undefined') return;
 
             const scene = new THREE.Scene();
-            const width = container.clientWidth || 271;
-            const height = container.clientHeight || 155;
+            const width = container.clientWidth || 266;
+            const height = container.clientHeight || 140;
 
             const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 1000);
             camera.position.set(0, 0.15, 5.2);
@@ -983,8 +983,8 @@
             }, { passive: true });
 
             window.addEventListener('resize', () => {
-                const newW = container.clientWidth || 271;
-                const newH = container.clientHeight || 155;
+                const newW = container.clientWidth || 266;
+                const newH = container.clientHeight || 140;
                 camera.aspect = newW / newH;
                 camera.updateProjectionMatrix();
                 renderer.setSize(newW, newH);
@@ -1045,8 +1045,11 @@
 
         const DEFAULT_GUESTBOOK = [
             { id: 'gb-1', name: '사이버요정', message: '홈페이지 파스텔 핑크 OS 감성 너무 귀여워요 ♡', createdAt: '12/07' },
-            { id: 'gb-2', name: '웹서퍼', message: '3D 인터넷 e 로고 돌아가는 거 신기해서 한참 구경했어요!', createdAt: '12/07' }
+            { id: 'gb-2', name: '웹서퍼', message: '3D 인터넷 e 로고 돌아가는 거 신기해서 한참 구경했어요!', createdAt: '12/07' },
+            { id: 'gb-3', name: '픽셀러버', message: '보물창고에 재밌는 사이트가 가득하네요! 즐겨찾기 해두고 자주 놀러올게요.', createdAt: '12/07' }
         ];
+
+        const DEFAULT_ADMIN_PASSCODE = '1234';
 
         let state = {
             sites: [...DEFAULT_SITES],
@@ -1054,7 +1057,7 @@
             guestbook: [...DEFAULT_GUESTBOOK],
             selectedCategory: '전체',
             isOwner: false,
-            adminPasscode: null,
+            adminPasscode: DEFAULT_ADMIN_PASSCODE,
             deleteTargetId: null,
             useFirebase: false,
             db: null,
@@ -1101,7 +1104,7 @@
                 if (savedSites) state.sites = JSON.parse(savedSites);
                 if (savedCats) state.categories = JSON.parse(savedCats);
                 if (savedGb) state.guestbook = JSON.parse(savedGb);
-                if (savedPass) state.adminPasscode = savedPass;
+                state.adminPasscode = savedPass || DEFAULT_ADMIN_PASSCODE;
 
                 let hits = parseInt(localStorage.getItem('shrine_hits_v1') || '1', 10) + 1;
                 localStorage.setItem('shrine_hits_v1', String(hits));
@@ -1145,9 +1148,13 @@
                 if (snap.exists()) {
                     const data = snap.data();
                     if (data.categories) state.categories = data.categories;
-                    if (data.adminPasscode) state.adminPasscode = data.adminPasscode;
+                    state.adminPasscode = data.adminPasscode || DEFAULT_ADMIN_PASSCODE;
                 } else {
-                    await setDoc(metaDoc('settings'), { categories: DEFAULT_CATEGORIES });
+                    state.adminPasscode = DEFAULT_ADMIN_PASSCODE;
+                    await setDoc(metaDoc('settings'), {
+                        categories: DEFAULT_CATEGORIES,
+                        adminPasscode: DEFAULT_ADMIN_PASSCODE
+                    });
                 }
                 renderAll();
             }, (err) => console.error(err));
@@ -1301,12 +1308,12 @@
         function renderGuestbook() {
             const listEl = document.getElementById('guestbookList');
             listEl.innerHTML = state.guestbook.map(entry => `
-                <div class="bg-[#fff9fb] border border-[#f2b8ce] rounded p-1.5">
-                    <div class="flex items-center justify-between text-[10px]">
+                <div class="bg-[#fff9fb] border border-[#f2b8ce] rounded p-2">
+                    <div class="flex items-center justify-between text-[11px]">
                         <span class="font-bold text-[#c93b70]">${escapeHtml(entry.name)}</span>
                         <span class="text-[#8a566b]">${escapeHtml(entry.createdAt || '오늘')}</span>
                     </div>
-                    <p class="text-[#593b47] mt-0.5 break-words">${escapeHtml(entry.message)}</p>
+                    <p class="text-xs text-[#593b47] mt-0.5 leading-snug break-words">${escapeHtml(entry.message)}</p>
                 </div>
             `).join('');
         }
@@ -1382,6 +1389,17 @@
         // ==========================================
         // 4. 주인장 인증 및 CRUD 모달 제어
         // ==========================================
+        window.togglePasswordVisibility = function(inputId, btnEl) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            btnEl.setAttribute('aria-label', isHidden ? '비밀번호 숨기기' : '비밀번호 보기');
+            btnEl.innerHTML = isHidden
+                ? `<svg viewBox="0 0 20 20" class="w-4 h-4"><path d="M2 10C3.8 6.5 6.8 5 10 5C13.2 5 16.2 6.5 18 10C16.2 13.5 13.2 15 10 15C6.8 15 3.8 13.5 2 10Z" fill="none" stroke="#9c5b74" stroke-width="1.6"/><circle cx="10" cy="10" r="2.5" fill="#ff7aa8" stroke="#9c5b74" stroke-width="1.3"/></svg>`
+                : `<svg viewBox="0 0 20 20" class="w-4 h-4"><path d="M2 10C3.8 6.5 6.8 5 10 5C13.2 5 16.2 6.5 18 10C16.2 13.5 13.2 15 10 15C6.8 15 3.8 13.5 2 10Z" fill="none" stroke="#9c5b74" stroke-width="1.6"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="#9c5b74" stroke-width="1.4"/><line x1="3" y1="17" x2="17" y2="3" stroke="#d92b6b" stroke-width="1.8"/></svg>`;
+        };
+
         window.openAdminModal = function() {
             const modal = document.getElementById('adminModal');
             const body = document.getElementById('adminModalBody');
@@ -1390,29 +1408,47 @@
                 body.innerHTML = `
                     <p class="font-bold text-[#c93b70]">현재 주인장(관리자) 모드로 로그인되어 있습니다.</p>
                     <p class="text-[#593b47]">로그아웃하면 방문자 읽기 전용 모드로 전환됩니다.</p>
-                    <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#e092b0]">
-                        <button onclick="closeAdminModal()" class="pixel-btn px-3 py-1">닫기</button>
-                        <button onclick="logoutOwner()" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">로그아웃</button>
-                    </div>
-                `;
-            } else if (!state.adminPasscode) {
-                body.innerHTML = `
-                    <p class="font-bold text-[#c93b70]">최초 주인장 비밀번호 설정</p>
-                    <p class="text-[#593b47]">앞으로 사이트를 등록·수정할 때 사용할 주인장 전용 비밀번호를 설정해주세요.</p>
-                    <form onsubmit="handleAdminSetup(event)" class="space-y-2.5 pt-1">
-                        <input type="password" id="setupPassInput" required minlength="4" placeholder="비밀번호 4자리 이상 입력" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded">
-                        <div class="flex justify-end gap-2">
-                            <button type="button" onclick="closeAdminModal()" class="pixel-btn px-3 py-1">취소</button>
-                            <button type="submit" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">설정 및 로그인</button>
+                    <form onsubmit="handleAdminPassChange(event)" class="space-y-2 pt-2 border-t border-dashed border-[#e092b0]">
+                        <label class="block font-bold text-[#6e2d47]">관리자 비밀번호 변경</label>
+                        <div class="relative flex items-center">
+                            <input type="password" id="changePassInput" required minlength="4" placeholder="새 비밀번호 4자리 이상" class="w-full pl-2.5 pr-9 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                            <button type="button" onclick="togglePasswordVisibility('changePassInput', this)" aria-label="비밀번호 보기" class="absolute right-2 p-0.5 text-[#9c5b74] hover:opacity-80">
+                                <svg viewBox="0 0 20 20" class="w-4 h-4"><path d="M2 10C3.8 6.5 6.8 5 10 5C13.2 5 16.2 6.5 18 10C16.2 13.5 13.2 15 10 15C6.8 15 3.8 13.5 2 10Z" fill="none" stroke="#9c5b74" stroke-width="1.6"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="#9c5b74" stroke-width="1.4"/><line x1="3" y1="17" x2="17" y2="3" stroke="#d92b6b" stroke-width="1.8"/></svg>
+                            </button>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button type="submit" class="pixel-btn px-3 py-1 font-bold">비밀번호 변경</button>
+                            <button type="button" onclick="closeAdminModal()" class="pixel-btn px-3 py-1">닫기</button>
+                            <button type="button" onclick="logoutOwner()" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">로그아웃</button>
                         </div>
                     </form>
                 `;
             } else {
                 body.innerHTML = `
-                    <p class="font-bold text-[#c93b70]">주인장 비밀번호 입력</p>
-                    <form onsubmit="handleAdminLogin(event)" class="space-y-2.5 pt-1">
-                        <input type="password" id="loginPassInput" required placeholder="주인장 비밀번호 입력" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded">
-                        <div class="flex justify-end gap-2">
+                    <div class="flex items-center justify-between">
+                        <p class="font-bold text-[#c93b70]">주인장 비밀번호 입력</p>
+                        <span class="px-1.5 py-0.5 bg-[#fff0f5] border border-[#e092b0] rounded text-[10px] font-mono text-[#8a566b]">초기 번호: 1234</span>
+                    </div>
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-2 pt-1">
+                        <div>
+                            <div class="relative flex items-center">
+                                <input 
+                                    type="password" 
+                                    id="loginPassInput" 
+                                    required 
+                                    placeholder="주인장 비밀번호 입력" 
+                                    oninput="document.getElementById('adminLoginError').classList.add('hidden')"
+                                    class="w-full pl-2.5 pr-9 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]"
+                                >
+                                <button type="button" onclick="togglePasswordVisibility('loginPassInput', this)" aria-label="비밀번호 보기" class="absolute right-2 p-0.5 text-[#9c5b74] hover:opacity-80">
+                                    <svg viewBox="0 0 20 20" class="w-4 h-4"><path d="M2 10C3.8 6.5 6.8 5 10 5C13.2 5 16.2 6.5 18 10C16.2 13.5 13.2 15 10 15C6.8 15 3.8 13.5 2 10Z" fill="none" stroke="#9c5b74" stroke-width="1.6"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="#9c5b74" stroke-width="1.4"/><line x1="3" y1="17" x2="17" y2="3" stroke="#d92b6b" stroke-width="1.8"/></svg>
+                                </button>
+                            </div>
+                            <p id="adminLoginError" class="hidden mt-1.5 text-[11px] font-bold text-[#d92b6b]">
+                                비밀번호가 올바르지 않습니다. 다시 확인해주세요!
+                            </p>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-1">
                             <button type="button" onclick="closeAdminModal()" class="pixel-btn px-3 py-1">취소</button>
                             <button type="submit" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">로그인</button>
                         </div>
@@ -1420,15 +1456,19 @@
                 `;
             }
             modal.classList.remove('hidden');
+            setTimeout(() => {
+                const loginInput = document.getElementById('loginPassInput');
+                if (loginInput) loginInput.focus();
+            }, 30);
         };
 
         window.closeAdminModal = function() {
             document.getElementById('adminModal').classList.add('hidden');
         };
 
-        window.handleAdminSetup = async function(e) {
+        window.handleAdminPassChange = async function(e) {
             e.preventDefault();
-            const pass = document.getElementById('setupPassInput').value.trim();
+            const pass = document.getElementById('changePassInput').value.trim();
             if (pass.length < 4) return;
             state.adminPasscode = pass;
             if (state.useFirebase) {
@@ -1436,20 +1476,30 @@
             } else {
                 saveLocalFallback();
             }
-            setOwnerMode(true);
             closeAdminModal();
-            showToast('주인장 비밀번호가 설정되었습니다!');
+            showToast('관리자 비밀번호가 변경되었습니다!');
         };
 
         window.handleAdminLogin = function(e) {
             e.preventDefault();
             const pass = document.getElementById('loginPassInput').value.trim();
-            if (pass === state.adminPasscode) {
+            const errorEl = document.getElementById('adminLoginError');
+            const currentPass = state.adminPasscode || DEFAULT_ADMIN_PASSCODE;
+
+            if (pass === currentPass) {
+                if (errorEl) errorEl.classList.add('hidden');
                 setOwnerMode(true);
                 closeAdminModal();
                 showToast('주인장님 환영합니다!');
             } else {
-                showToast('비밀번호가 일치하지 않아요!');
+                if (errorEl) {
+                    errorEl.classList.remove('hidden');
+                }
+                const inputEl = document.getElementById('loginPassInput');
+                if (inputEl) {
+                    inputEl.focus();
+                    inputEl.select();
+                }
             }
         };
 
