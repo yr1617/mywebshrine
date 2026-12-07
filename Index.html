@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initialㅁ-scale=1.0">
     <title>★ My Little Web Shrine ★ - 나의 작은 웹 보물창고</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -287,7 +287,7 @@
         }
         @media (min-width: 1024px) {
             .desktop-stage {
-                min-height: 680px;
+                min-height: 700px;
             }
             .floating-win {
                 position: absolute;
@@ -338,16 +338,16 @@
         }
     </style>
 </head>
-<body class="min-h-screen pt-3 pb-14 px-3 sm:px-5 overflow-x-hidden flex flex-col">
+<body class="min-h-screen pt-6 pb-20 px-3 sm:px-5 overflow-x-hidden flex flex-col">
 
     <!-- ========================================================== -->
     <!-- Y2K 파스텔 핑크 OS 바탕화면 공간 (전체 화면 폭 사용)          -->
     <!-- ========================================================== -->
-    <div class="w-full space-y-2">
+    <div class="w-full space-y-4">
 
-        <!-- 1. 바탕화면 상단: 스티커 필기체 로고 타이틀 -->
-        <header class="pt-0 pb-1 flex flex-col items-center text-center relative">
-            <div class="flex items-center justify-center gap-2 sm:gap-4 my-0.5">
+        <!-- 1. 바탕화면 상단: 스티커 필기체 로고 타이틀 (상하 여백 확보) -->
+        <header class="pt-3 pb-2 flex flex-col items-center text-center relative">
+            <div class="flex items-center justify-center gap-2 sm:gap-4 my-1">
                 <span class="text-2xl sm:text-4xl text-[#ff699f] twinkle select-none" style="text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #9c5b74;">★</span>
                 <h1 class="mega-shrine-title select-none">
                     My Little Web Shrine
@@ -359,7 +359,7 @@
         <!-- ========================================================== -->
         <!-- 2. 화면 맨 왼쪽 아이콘 줄 + 메인 브라우저 창 + 우측 부가 창 -->
         <!-- ========================================================== -->
-        <div id="desktopStage" class="desktop-stage space-y-5 lg:space-y-0 pt-1 pb-4">
+        <div id="desktopStage" class="desktop-stage space-y-5 lg:space-y-0 pt-2 pb-12">
 
             <!-- [바탕화면 맨 왼쪽 끝 세로 아이콘 바] -->
             <nav aria-label="바탕화면 바로가기" class="flex flex-row flex-wrap justify-center lg:flex-col lg:items-start gap-3 lg:gap-4 lg:w-[92px] lg:pt-1">
@@ -561,7 +561,7 @@
             </main>
 
             <!-- [부가 창 1 - 우측 상단 구석에 떠있는 3D 인터넷 로고 창 (Internet_Globe_3D.exe)] -->
-            <div id="win-globe" class="floating-win os-window w-full lg:w-[340px] lg:right-[8px] lg:top-[2px] z-30">
+            <div id="win-globe" class="floating-win os-window w-full lg:w-[340px] lg:right-[8px] lg:top-[0px] z-30">
                 <div class="os-titlebar-sky draggable-handle text-xs">
                     <span class="truncate">◈ Internet_Globe_3D.exe</span>
                     <div class="win-ctrl-group">
@@ -579,8 +579,8 @@
                 </div>
             </div>
 
-            <!-- [부가 창 2 - 우측 중단 구석에 겹쳐 배치된 System_Info.exe 창 (크기 확대)] -->
-            <div id="win-sysinfo" class="floating-win os-window w-full lg:w-[295px] lg:right-[24px] lg:top-[265px] z-25">
+            <!-- [부가 창 2 - 우측 중단 구석에 겹쳐 배치된 System_Info.exe 창] -->
+            <div id="win-sysinfo" class="floating-win os-window w-full lg:w-[295px] lg:right-[24px] lg:top-[245px] z-25">
                 <div class="os-titlebar draggable-handle text-xs">
                     <span class="truncate">♡ System_Info.exe</span>
                     <div class="win-ctrl-group">
@@ -616,8 +616,8 @@
                 </div>
             </div>
 
-            <!-- [부가 창 3 - 우측 하단 구석에 떠있는 방명록 창 (크기 확대)] -->
-            <div id="win-guestbook" class="floating-win os-window w-full lg:w-[325px] lg:right-[6px] lg:top-[445px] z-30">
+            <!-- [부가 창 3 - 우측 하단 구석에 떠있는 방명록 창 (하단 작업표시줄 위 여유 확보)] -->
+            <div id="win-guestbook" class="floating-win os-window w-full lg:w-[325px] lg:right-[6px] lg:top-[410px] z-30">
                 <div class="os-titlebar draggable-handle text-xs">
                     <span>❝❞ Guestbook.exe</span>
                     <div class="win-ctrl-group">
@@ -625,15 +625,15 @@
                         <span class="win-ctrl-btn">×</span>
                     </div>
                 </div>
-                <div class="p-3.5 space-y-2.5 text-xs">
-                    <form onsubmit="handleGuestbookSubmit(event)" class="space-y-2">
+                <div class="p-3 space-y-2 text-xs">
+                    <form onsubmit="handleGuestbookSubmit(event)" class="space-y-1.5">
                         <input 
                             type="text" 
                             id="gbNameInput" 
                             maxlength="12" 
                             required 
                             placeholder="닉네임 (예: 지나가던친구)" 
-                            class="w-full px-2.5 py-1.5 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
+                            class="w-full px-2.5 py-1 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
                         >
                         <div class="flex gap-1.5">
                             <input 
@@ -642,12 +642,12 @@
                                 maxlength="60" 
                                 required 
                                 placeholder="방명록 한 줄 남기기 ♡" 
-                                class="flex-1 min-w-0 px-2.5 py-1.5 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
+                                class="flex-1 min-w-0 px-2.5 py-1 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
                             >
-                            <button type="submit" class="pixel-btn pixel-btn-pink px-3 py-1.5 font-bold shrink-0">등록</button>
+                            <button type="submit" class="pixel-btn pixel-btn-pink px-3 py-1 font-bold shrink-0">등록</button>
                         </div>
                     </form>
-                    <div id="guestbookList" class="max-h-36 overflow-y-auto space-y-2 pt-2 border-t border-dotted border-[#e092b0]">
+                    <div id="guestbookList" class="max-h-28 overflow-y-auto space-y-1.5 pt-1.5 border-t border-dotted border-[#e092b0]">
                         <!-- JS로 방명록 렌더링 -->
                     </div>
                 </div>
@@ -1777,8 +1777,10 @@
                     if (!isWinDragging) return;
                     const dx = e.clientX - startX;
                     const dy = e.clientY - startY;
+                    const stageRect = document.getElementById('desktopStage').getBoundingClientRect();
+                    const maxTop = Math.max(0, window.innerHeight - stageRect.top - win.offsetHeight - 44);
                     win.style.left = (startLeft + dx) + 'px';
-                    win.style.top = Math.max(-20, startTop + dy) + 'px';
+                    win.style.top = Math.min(maxTop, Math.max(-20, startTop + dy)) + 'px';
                 });
 
                 window.addEventListener('mouseup', () => {
