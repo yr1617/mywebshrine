@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>★ My Little Web Shrine ★ - 나의 작은 웹 보물창고</title>
+    <title id="pageTitleTag">★ My Little Web Shrine ★ - 나의 작은 웹 보물창고</title>
+    <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ffb8d6' stroke='%23e082a6' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='6' transform='rotate(-25 16 16)' fill='none' stroke='%236ec6f0' stroke-width='2.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' fill='%23ffffff' font-weight='bold'%3Ee%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Three.js (3D 인터넷 지구본 회전용) -->
@@ -22,13 +23,13 @@
         }
 
         :root {
-            --border-brown: #8a566b;
-            --border-pink: #f497b8;
-            --accent-pink: #ff7aa8;
-            --accent-pink-dark: #d94e82;
+            --border-brown: #e08eae;
+            --border-pink: #f4b2cc;
+            --accent-pink: #ff85b1;
+            --accent-pink-dark: #e06291;
             --accent-sky: #9ad9f5;
             --accent-mint: #a8e6cf;
-            --text-main: #593b47;
+            --text-main: #6b4856;
         }
 
         * {
@@ -39,42 +40,42 @@
             font-family: 'Galmuri11', 'DungGeunMo', sans-serif;
             color: var(--text-main);
             /* Y2K 파스텔 핑크 OS 바탕화면 깅엄 + 픽셀 도트 패턴 */
-            background-color: #ffdce9;
+            background-color: #ffe3ee;
             background-image:
-                linear-gradient(90deg, rgba(255, 255, 255, 0.52) 50%, transparent 50%),
-                linear-gradient(rgba(255, 255, 255, 0.52) 50%, transparent 50%),
-                radial-gradient(#f28fb3 1.5px, transparent 1.5px);
+                linear-gradient(90deg, rgba(255, 255, 255, 0.58) 50%, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.58) 50%, transparent 50%),
+                radial-gradient(#f5a4c2 1.3px, transparent 1.3px);
             background-size: 28px 28px, 28px 28px, 14px 14px;
             -webkit-font-smoothing: none;
         }
 
-        /* 클래식 Y2K 파스텔 OS 윈도우 창 프레임 */
+        /* 부드럽고 눈이 편안한 파스텔 OS 윈도우 창 프레임 */
         .os-window {
-            background-color: #fffdfd;
-            border: 2px solid #9c5b74;
-            border-radius: 8px;
+            background-color: #fffefe;
+            border: 1.5px solid #e394b3;
+            border-radius: 10px;
             box-shadow:
                 inset 1px 1px 0 #ffffff,
-                3px 3px 0 #f2a2c0,
-                5px 5px 0 rgba(156, 91, 116, 0.22);
+                0 3px 10px rgba(227, 148, 179, 0.24),
+                2px 2px 0 rgba(245, 184, 208, 0.55);
             position: relative;
         }
 
         /* 윈도우 상단 타이틀 바 */
         .os-titlebar {
-            background-color: #ffb8d2;
+            background-color: #ffc7dc;
             background-image: repeating-linear-gradient(
                 90deg,
-                rgba(255, 255, 255, 0.28) 0px,
-                rgba(255, 255, 255, 0.28) 2px,
+                rgba(255, 255, 255, 0.34) 0px,
+                rgba(255, 255, 255, 0.34) 2px,
                 transparent 2px,
                 transparent 6px
             );
-            border-bottom: 2px solid #9c5b74;
-            border-radius: 6px 6px 0 0;
-            color: #6e2d47;
+            border-bottom: 1.5px solid #e394b3;
+            border-radius: 8px 8px 0 0;
+            color: #9e4769;
             font-weight: bold;
-            padding: 4px 8px;
+            padding: 4px 9px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -82,19 +83,19 @@
         }
 
         .os-titlebar-sky {
-            background-color: #bde6fa;
+            background-color: #ccebfb;
             background-image: repeating-linear-gradient(
                 90deg,
-                rgba(255, 255, 255, 0.35) 0px,
-                rgba(255, 255, 255, 0.35) 2px,
+                rgba(255, 255, 255, 0.42) 0px,
+                rgba(255, 255, 255, 0.42) 2px,
                 transparent 2px,
                 transparent 6px
             );
-            border-bottom: 2px solid #5f89a3;
-            border-radius: 6px 6px 0 0;
-            color: #2c5570;
+            border-bottom: 1.5px solid #96c7e3;
+            border-radius: 8px 8px 0 0;
+            color: #467896;
             font-weight: bold;
-            padding: 4px 8px;
+            padding: 4px 9px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -111,16 +112,16 @@
         .win-ctrl-btn {
             width: 15px;
             height: 15px;
-            background-color: #fff5f8;
-            border: 1.5px solid #9c5b74;
-            border-radius: 3px;
+            background-color: #fff8fb;
+            border: 1px solid #df8fb0;
+            border-radius: 4px;
             box-shadow: inset 1px 1px 0 #ffffff;
             font-size: 9px;
             line-height: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #7d3c56;
+            color: #a85475;
             font-weight: bold;
             user-select: none;
         }
@@ -128,74 +129,74 @@
         /* 브라우저 주소창 스타일 */
         .browser-address-bar {
             background-color: #ffffff;
-            border: 1.5px solid #b5748d;
-            box-shadow: inset 1px 1px 2px rgba(156, 91, 116, 0.18);
-            border-radius: 4px;
-            padding: 2px 7px;
+            border: 1px solid #e69eb9;
+            box-shadow: inset 1px 1px 2px rgba(227, 148, 179, 0.16);
+            border-radius: 6px;
+            padding: 2px 8px;
             font-size: 11px;
-            color: #6e4756;
+            color: #825667;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
-        /* 레트로 픽셀 버튼 (단색) */
+        /* 레트로 픽셀 버튼 (부드러운 파스텔 외곽선) */
         .pixel-btn {
-            background-color: #fff2f7;
-            border: 1.5px solid #9c5b74;
-            border-radius: 5px;
-            box-shadow: inset 1px 1px 0 #ffffff, 1.5px 1.5px 0 #d982a3;
-            color: #6e2d47;
+            background-color: #fff5f9;
+            border: 1px solid #e08eae;
+            border-radius: 6px;
+            box-shadow: inset 1px 1px 0 #ffffff, 1px 1px 0 #f2b6ce;
+            color: #9e4769;
             cursor: pointer;
             transition: all 0.1s;
         }
 
         .pixel-btn:hover:not(:disabled) {
-            background-color: #ffe0ec;
+            background-color: #ffe6f0;
             transform: translateY(-1px);
         }
 
         .pixel-btn:active:not(:disabled) {
             transform: translateY(1px);
-            box-shadow: inset 1px 1px 2px #9c5b74;
+            box-shadow: inset 1px 1px 2px rgba(224, 142, 174, 0.45);
         }
 
         .pixel-btn-pink {
-            background-color: #ff7aa8;
-            border: 1.5px solid #8a3355;
+            background-color: #ff8ab4;
+            border: 1px solid #db6b95;
             color: #ffffff;
-            text-shadow: 1px 1px 0 #9e2d59;
-            box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.55), 1.5px 1.5px 0 #b5577b;
+            text-shadow: 1px 1px 0 rgba(186, 73, 116, 0.65);
+            box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.6), 1px 1px 0 #eba2be;
         }
 
         .pixel-btn-pink:hover:not(:disabled) {
-            background-color: #f56ea1;
+            background-color: #f77ca8;
         }
 
-        /* 아담하고 귀여운 필기체 스티커 로고 타이틀 */
+        /* 아담하고 몽글몽글한 필기체 스티커 로고 타이틀 */
         .mega-shrine-title {
             font-family: 'Pacifico', 'Lobster', cursive;
             font-weight: 400;
             font-size: clamp(1.95rem, 4.2vw, 3.1rem);
             line-height: 1.2;
             letter-spacing: 0.01em;
-            color: #ffc2da;
-            -webkit-text-stroke: 2.5px #ff78ab;
+            color: #ffc7de;
+            -webkit-text-stroke: 2px #ff85b3;
             paint-order: stroke fill;
             text-shadow:
-                -2.5px -2.5px 0 #ffffff,
-                 2.5px -2.5px 0 #ffffff,
-                -2.5px  2.5px 0 #ffffff,
-                 2.5px  2.5px 0 #ffffff,
-                 0px -3px 0 #ffffff,
-                 0px  3px 0 #ffffff,
-                -3px  0px 0 #ffffff,
-                 3px  0px 0 #ffffff,
-                -3.5px -3.5px 0 #9c5b74,
-                 3.5px -3.5px 0 #9c5b74,
-                -3.5px  3.5px 0 #9c5b74,
-                 3.5px  3.5px 0 #9c5b74,
-                 4px  5px 0 #e896b6;
+                -2px -2px 0 #ffffff,
+                 2px -2px 0 #ffffff,
+                -2px  2px 0 #ffffff,
+                 2px  2px 0 #ffffff,
+                 0px -2.5px 0 #ffffff,
+                 0px  2.5px 0 #ffffff,
+                -2.5px  0px 0 #ffffff,
+                 2.5px  0px 0 #ffffff,
+                -3px -3px 0 #e696b5,
+                 3px -3px 0 #e696b5,
+                -3px  3px 0 #e696b5,
+                 3px  3px 0 #e696b5,
+                 3px  4px 0 rgba(230, 150, 181, 0.55);
         }
 
         /* 바탕화면 데스크탑 아이콘 */
@@ -205,47 +206,47 @@
             align-items: center;
             gap: 3px;
             padding: 4px 6px;
-            border-radius: 6px;
+            border-radius: 8px;
             border: 1px dashed transparent;
             transition: all 0.12s;
             cursor: pointer;
         }
         .desktop-icon-btn:hover {
-            background-color: rgba(255, 255, 255, 0.55);
-            border-color: #c96b8e;
+            background-color: rgba(255, 255, 255, 0.65);
+            border-color: #e696b5;
         }
         .desktop-icon-label {
-            background-color: rgba(255, 255, 255, 0.9);
-            border: 1px solid #d982a3;
-            border-radius: 4px;
-            padding: 1px 5px;
+            background-color: rgba(255, 255, 255, 0.92);
+            border: 1px solid #e8a2bd;
+            border-radius: 5px;
+            padding: 1px 6px;
             font-size: 10px;
             font-weight: bold;
-            color: #6e2d47;
-            box-shadow: 1px 1px 0 #f2a2c0;
+            color: #9e4769;
+            box-shadow: 1px 1px 0 rgba(242, 182, 206, 0.6);
         }
 
         /* 아카이브 카드 & 그리드 패턴 내부 박스 */
         .inner-grid-paper {
-            background-color: #fffdfd;
+            background-color: #fffefe;
             background-image:
-                linear-gradient(to right, rgba(244, 151, 184, 0.2) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(244, 151, 184, 0.2) 1px, transparent 1px);
+                linear-gradient(to right, rgba(244, 178, 204, 0.18) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(244, 178, 204, 0.18) 1px, transparent 1px);
             background-size: 16px 16px;
         }
 
         .site-shrine-card {
             background-color: #ffffff;
-            border: 1.5px solid #e092b0;
-            border-radius: 6px;
-            box-shadow: 2px 2px 0 #f7cadb;
+            border: 1px solid #ebb0c7;
+            border-radius: 8px;
+            box-shadow: 2px 2px 0 rgba(247, 202, 219, 0.65);
             transition: all 0.15s ease;
         }
 
         .site-shrine-card:hover {
-            border-color: #ff699f;
-            background-color: #fff7fa;
-            box-shadow: 3px 3px 0 #f2a2c0;
+            border-color: #ff85b3;
+            background-color: #fff9fb;
+            box-shadow: 2px 3px 8px rgba(242, 162, 192, 0.35);
             transform: translateY(-1px);
         }
 
@@ -255,10 +256,10 @@
             height: 140px;
             position: relative;
             cursor: grab;
-            background-color: #f4fbff;
+            background-color: #f6fcff;
             background-image:
-                linear-gradient(to right, rgba(154, 217, 245, 0.3) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(154, 217, 245, 0.3) 1px, transparent 1px);
+                linear-gradient(to right, rgba(154, 217, 245, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(154, 217, 245, 0.25) 1px, transparent 1px);
             background-size: 14px 14px;
         }
         #globe3dContainer:active {
@@ -287,21 +288,21 @@
 
         /* 옛날 파스텔 핑크 커스텀 스크롤바 (내부 영역용) */
         ::-webkit-scrollbar {
-            width: 10px;
-            height: 10px;
+            width: 9px;
+            height: 9px;
         }
         ::-webkit-scrollbar-track {
-            background: #fff0f5;
-            border-left: 1px solid #d982a3;
+            background: #fff4f8;
+            border-left: 1px solid #f0bdd1;
         }
         ::-webkit-scrollbar-thumb {
-            background: #ffb3cf;
-            border: 1.5px solid #9c5b74;
-            border-radius: 3px;
+            background: #ffc2d9;
+            border: 1px solid #e394b3;
+            border-radius: 4px;
             box-shadow: inset 1px 1px 0 #ffffff;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #ff8fb8;
+            background: #ffa3c6;
         }
 
         @keyframes twinkle {
@@ -318,7 +319,8 @@
         .pixel-banner-88 {
             width: 88px;
             height: 31px;
-            border: 1.5px solid #9c5b74;
+            border: 1px solid #e08eae;
+            border-radius: 4px;
             image-rendering: pixelated;
             font-size: 9px;
             line-height: 1.1;
@@ -335,11 +337,11 @@
         <!-- 1. 바탕화면 상단: 여유 있는 여백의 스티커 필기체 로고 타이틀 -->
         <header class="pt-2 pb-4 flex flex-col items-center text-center relative shrink-0">
             <div class="flex items-center justify-center gap-2 sm:gap-3">
-                <span class="text-xl sm:text-3xl text-[#ff699f] twinkle select-none" style="text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #9c5b74;">★</span>
-                <h1 class="mega-shrine-title select-none">
+                <span class="text-xl sm:text-3xl text-[#ff85b3] twinkle select-none" style="text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #e696b5;">★</span>
+                <h1 id="mainSiteHeaderTitle" class="mega-shrine-title select-none">
                     My Little Web Shrine
                 </h1>
-                <span class="text-xl sm:text-3xl text-[#ff699f] twinkle-delay select-none" style="text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #9c5b74;">★</span>
+                <span class="text-xl sm:text-3xl text-[#ff85b3] twinkle-delay select-none" style="text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #e696b5;">★</span>
             </div>
         </header>
 
@@ -351,38 +353,38 @@
             <!-- [바탕화면 맨 왼쪽 끝 세로 아이콘 바] -->
             <nav aria-label="바탕화면 바로가기" class="flex flex-row flex-wrap justify-center lg:flex-col lg:items-start gap-2.5 lg:gap-3 lg:w-[84px]">
                 <button onclick="switchMainTab('about')" class="desktop-icon-btn w-[78px]">
-                    <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_#9c5b74]">
-                        <rect x="4" y="5" width="24" height="22" rx="2" fill="#fff7fa" stroke="#9c5b74" stroke-width="2"/>
-                        <rect x="4" y="5" width="24" height="6" fill="#ffb8d2" stroke="#9c5b74" stroke-width="2"/>
-                        <line x1="8" y1="16" x2="24" y2="16" stroke="#d982a3" stroke-width="2"/>
-                        <line x1="8" y1="21" x2="19" y2="21" stroke="#d982a3" stroke-width="2"/>
+                    <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_rgba(227,148,179,0.55)]">
+                        <rect x="4" y="5" width="24" height="22" rx="3" fill="#fff9fb" stroke="#df8fb0" stroke-width="1.8"/>
+                        <rect x="4" y="5" width="24" height="6" fill="#ffc7dc" stroke="#df8fb0" stroke-width="1.8"/>
+                        <line x1="8" y1="16" x2="24" y2="16" stroke="#eab0c7" stroke-width="1.8"/>
+                        <line x1="8" y1="21" x2="19" y2="21" stroke="#eab0c7" stroke-width="1.8"/>
                     </svg>
                     <span class="desktop-icon-label">About.txt</span>
                 </button>
 
                 <button onclick="selectCategory('전체'); switchMainTab('archive');" class="desktop-icon-btn w-[78px]">
-                    <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_#9c5b74]">
-                        <path d="M3 9 L12 9 L15 12 L29 12 L29 26 L3 26 Z" fill="#ffd6e5" stroke="#9c5b74" stroke-width="2"/>
-                        <rect x="3" y="13" width="26" height="13" fill="#ffe8f1" stroke="#9c5b74" stroke-width="2"/>
-                        <text x="16" y="22" text-anchor="middle" font-size="8" fill="#c93b70" font-weight="bold">★</text>
+                    <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_rgba(227,148,179,0.55)]">
+                        <path d="M3 9 L12 9 L15 12 L29 12 L29 26 L3 26 Z" fill="#ffd9e7" stroke="#df8fb0" stroke-width="1.8"/>
+                        <rect x="3" y="13" width="26" height="13" fill="#ffecf3" stroke="#df8fb0" stroke-width="1.8"/>
+                        <text x="16" y="22" text-anchor="middle" font-size="8" fill="#d96490" font-weight="bold">★</text>
                     </svg>
                     <span class="desktop-icon-label">Web_Archive</span>
                 </button>
 
                 <button onclick="selectRandomSite()" class="desktop-icon-btn w-[78px]">
-                    <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_#5f89a3]">
-                        <circle cx="16" cy="16" r="10" fill="#ffd6e5" stroke="#9c5b74" stroke-width="2"/>
-                        <ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-28 16 16)" fill="none" stroke="#6ec6f0" stroke-width="2.5"/>
-                        <text x="16" y="20" text-anchor="middle" font-size="11" fill="#5f89a3" font-weight="bold">e</text>
+                    <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_rgba(150,199,227,0.55)]">
+                        <circle cx="16" cy="16" r="10" fill="#ffd9e7" stroke="#df8fb0" stroke-width="1.8"/>
+                        <ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-28 16 16)" fill="none" stroke="#7ccbf2" stroke-width="2.2"/>
+                        <text x="16" y="20" text-anchor="middle" font-size="11" fill="#689bb8" font-weight="bold">e</text>
                     </svg>
                     <span class="desktop-icon-label">Random_Surf</span>
                 </button>
 
                 <button onclick="openAdminModal()" class="desktop-icon-btn w-[78px]">
-                    <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_#9c5b74]">
-                        <rect x="5" y="6" width="22" height="16" rx="2" fill="#fff0f5" stroke="#9c5b74" stroke-width="2"/>
-                        <rect x="8" y="9" width="16" height="10" fill="#bde6fa" stroke="#9c5b74" stroke-width="1.5"/>
-                        <rect x="3" y="22" width="26" height="5" rx="1" fill="#ffd6e5" stroke="#9c5b74" stroke-width="2"/>
+                    <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_rgba(227,148,179,0.55)]">
+                        <rect x="5" y="6" width="22" height="16" rx="2.5" fill="#fff5f9" stroke="#df8fb0" stroke-width="1.8"/>
+                        <rect x="8" y="9" width="16" height="10" fill="#ccebfb" stroke="#df8fb0" stroke-width="1.4"/>
+                        <rect x="3" y="22" width="26" height="5" rx="1.5" fill="#ffd9e7" stroke="#df8fb0" stroke-width="1.8"/>
                     </svg>
                     <span id="navOwnerBtn" class="desktop-icon-label">Owner_Login</span>
                 </button>
@@ -392,16 +394,19 @@
             <main id="win-browser" class="floating-win w-full lg:w-[710px] xl:w-[770px] lg:left-[96px] lg:top-[2px] z-20 space-y-2">
                 
                 <!-- 주인장 전용 편집 툴바 창 -->
-                <div id="ownerControlBar" class="hidden os-window bg-[#fff7fa] p-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div class="flex items-center gap-1.5 font-bold text-[#c93b70]">
+                <div id="ownerControlBar" class="hidden os-window bg-[#fff9fb] p-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-1.5 font-bold text-[#d45786]">
                         <span>ADMIN_MODE.EXE</span>
                     </div>
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
                         <button onclick="openSiteModal()" class="pixel-btn pixel-btn-pink px-2.5 py-0.5 font-bold">
                             + 새 사이트 등록
                         </button>
                         <button onclick="openFolderModal()" class="pixel-btn px-2 py-0.5 font-bold">
                             + 폴더
+                        </button>
+                        <button onclick="openSiteSettingsModal()" class="pixel-btn px-2 py-0.5 font-bold">
+                            타이틀 / 파비콘
                         </button>
                     </div>
                 </div>
@@ -410,7 +415,9 @@
                 <div class="os-window">
                     <div class="os-titlebar draggable-handle text-xs">
                         <div class="flex items-center gap-1.5 truncate">
-                            <span class="px-1 bg-white border border-[#9c5b74] rounded text-[10px] text-[#3b82b6] font-bold">e</span>
+                            <span id="browserTitleFaviconBadge" class="w-4 h-4 bg-white border border-[#e394b3] rounded flex items-center justify-center overflow-hidden shrink-0">
+                                <span class="text-[10px] text-[#589ec9] font-bold">e</span>
+                            </span>
                             <span id="browserWindowTitle" class="truncate">My Little Web Shrine - Internet Explorer</span>
                         </div>
                         <div class="win-ctrl-group">
@@ -421,19 +428,17 @@
                     </div>
 
                     <!-- 브라우저 상단 메뉴 & 주소창 -->
-                    <div class="bg-[#fff3f8] border-b-2 border-[#9c5b74] px-2.5 py-1.5 space-y-1">
+                    <div class="bg-[#fff6fa] border-b border-[#eab0c7] px-2.5 py-1.5 space-y-1.5">
                         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                             <div class="flex items-center gap-1.5">
-                                <button onclick="switchMainTab('about')" class="pixel-btn px-2 py-0.5 font-bold">About</button>
-                                <button onclick="selectCategory('전체'); switchMainTab('archive');" class="pixel-btn px-2 py-0.5 font-bold">Archive</button>
-                                <button onclick="selectRandomSite()" class="pixel-btn px-2 py-0.5 font-bold">Random</button>
+                                <button onclick="switchMainTab('about')" class="pixel-btn px-2.5 py-0.5 font-bold">About</button>
+                                <button onclick="selectCategory('전체'); switchMainTab('archive');" class="pixel-btn px-2.5 py-0.5 font-bold">Archive</button>
+                                <button onclick="selectRandomSite()" class="pixel-btn px-2.5 py-0.5 font-bold">Random</button>
                             </div>
-                            <span id="archiveResultBadge" class="px-2 py-0.5 bg-white border border-[#d982a3] rounded text-[10px] font-bold text-[#9e3d63]">READY</span>
                         </div>
                         <div class="browser-address-bar">
-                            <span class="font-bold text-[#c93b70] shrink-0">Address</span>
-                            <span id="browserAddressText" class="font-mono truncate flex-1 text-[#593b47]">http://www.my-little-web-shrine.net/about.html</span>
-                            <span class="px-1.5 bg-[#ffe0ec] border border-[#b5748d] rounded text-[10px] text-[#6e2d47] font-bold shrink-0">Go</span>
+                            <span class="font-bold text-[#d45786] shrink-0">Address</span>
+                            <span id="browserAddressText" class="font-mono truncate flex-1 text-[#785161]">http://www.my-little-web-shrine.net/about.html</span>
                         </div>
                     </div>
 
@@ -441,9 +446,9 @@
                     <div class="flex flex-col md:flex-row min-h-[345px]">
                         
                         <!-- 왼쪽: 통합 폴더 탐색기 패널 -->
-                        <aside class="w-full md:w-[190px] shrink-0 bg-[#fff8fb] border-b-2 md:border-b-0 md:border-r-2 border-[#d982a3] flex flex-col justify-between">
+                        <aside class="w-full md:w-[195px] shrink-0 bg-[#fff9fc] border-b md:border-b-0 md:border-r border-[#f0bdd1] flex flex-col justify-between">
                             <div>
-                                <div class="px-2.5 py-1 bg-[#ffe6f0] border-b border-[#e092b0] flex items-center justify-between text-[11px] font-bold text-[#6e2d47]">
+                                <div class="px-2.5 py-1 bg-[#ffebf3] border-b border-[#f0bdd1] flex items-center justify-between text-[11px] font-bold text-[#9e4769]">
                                     <span>Folders</span>
                                     <button id="addFolderBtn" onclick="openFolderModal()" class="hidden pixel-btn px-1.5 py-0 text-[10px]">+추가</button>
                                 </div>
@@ -451,24 +456,24 @@
                                     <button 
                                         onclick="selectCategory('전체'); switchMainTab('archive');" 
                                         id="cat-btn-전체"
-                                        class="w-full text-left px-2 py-1 rounded flex items-center justify-between bg-[#ffe0ec] font-bold text-[#c93b70]"
+                                        class="w-full text-left px-2 py-1 rounded flex items-center justify-between bg-[#ffe6f0] font-bold text-[#d45786]"
                                     >
                                         <span>전체_보물함</span>
-                                        <span id="count-전체" class="text-[10px] text-[#9e3d63]">(0)</span>
+                                        <span id="count-전체" class="text-[10px] text-[#b55a7d]">(0)</span>
                                     </button>
-                                    <div id="categoryList" class="space-y-0.5 pt-0.5 border-l-2 border-dotted border-[#e092b0] ml-2 pl-1.5">
+                                    <div id="categoryList" class="space-y-0.5 pt-0.5 border-l border-dotted border-[#eab0c7] ml-2 pl-1.5">
                                         <!-- JS로 폴더 트리 렌더링 -->
                                     </div>
                                 </div>
                             </div>
 
                             <!-- 좌측 하단 미니 88x31 배너 -->
-                            <div class="p-2 border-t border-dotted border-[#e092b0] text-center space-y-1 hidden md:block">
-                                <div onclick="copyShareLink()" title="클릭해서 홈페이지 주소 복사하기" class="pixel-banner-88 mx-auto bg-[#ffd6e5] flex flex-col items-center justify-center cursor-pointer hover:scale-105 transition">
-                                    <span class="font-bold text-[#9e2a58] tracking-tighter">★ WEB SHRINE ★</span>
-                                    <span class="text-[8px] text-[#593b47]">click to link!</span>
+                            <div class="p-2 border-t border-dotted border-[#f0bdd1] text-center space-y-1 hidden md:block">
+                                <div onclick="copyShareLink()" title="클릭해서 홈페이지 주소 복사하기" class="pixel-banner-88 mx-auto bg-[#ffdfec] flex flex-col items-center justify-center cursor-pointer hover:scale-105 transition">
+                                    <span class="font-bold text-[#b84472] tracking-tighter">★ WEB SHRINE ★</span>
+                                    <span class="text-[8px] text-[#785161]">click to link!</span>
                                 </div>
-                                <p class="text-[9px] text-[#8a566b]">배너 클릭 시 주소 복사</p>
+                                <p class="text-[9px] text-[#a36d82]">배너 클릭 시 주소 복사</p>
                             </div>
                         </aside>
 
@@ -478,9 +483,9 @@
                             <!-- 뷰 1: ABOUT -->
                             <section id="tabAbout" class="inner-grid-paper flex-1 p-4 sm:p-5 flex flex-col items-center justify-center text-center space-y-3">
                                 <div class="os-window bg-white p-5 max-w-sm w-full space-y-2.5">
-                                    <div class="text-xs font-bold text-[#ff699f]">★ ✦ ★</div>
-                                    <h2 class="text-sm font-bold text-[#c93b70]">My Little Web Shrine</h2>
-                                    <p class="text-xs text-[#593b47] leading-relaxed">
+                                    <div class="text-xs font-bold text-[#ff85b3]">★ ✦ ★</div>
+                                    <h2 id="aboutCardHeading" class="text-sm font-bold text-[#d45786]">My Little Web Shrine</h2>
+                                    <p class="text-xs text-[#6b4856] leading-relaxed">
                                         웹 서핑 중 발견한 신기한 실험실, 라디오, 레트로 게임, 유용한 툴을 폴더별로 모아둔 개인 웹 보물창고입니다.
                                     </p>
                                     <div class="pt-1.5 flex flex-wrap items-center justify-center gap-2">
@@ -492,25 +497,25 @@
                                         </button>
                                     </div>
                                 </div>
-                                <p class="text-[10px] text-[#8a566b]">
+                                <p class="text-[10px] text-[#a36d82]">
                                     ※ 왼쪽 <strong>Folders</strong>에서 카테고리를 바로 선택할 수 있어요!
                                 </p>
                             </section>
 
                             <!-- 뷰 2: ARCHIVE -->
                             <section id="tabArchive" class="hidden flex-1 flex flex-col">
-                                <div class="p-2 bg-[#fff9fb] border-b border-dashed border-[#e092b0] flex flex-col sm:flex-row gap-1.5 text-xs">
+                                <div class="p-2 bg-[#fffafd] border-b border-dashed border-[#f0bdd1] flex flex-col sm:flex-row gap-1.5 text-xs">
                                     <div class="relative flex-1">
                                         <input 
                                             type="text" 
                                             id="searchInput" 
                                             placeholder="사이트 이름, #태그 검색..." 
-                                            class="w-full pl-6 pr-5 py-1 bg-white border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
+                                            class="w-full pl-6 pr-5 py-1 bg-white border border-[#e69eb9] rounded-md text-xs focus:outline-none focus:border-[#ff85b3]"
                                         >
-                                        <span class="absolute left-2 top-1 text-xs text-[#c93b70] font-bold">⌕</span>
-                                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1 text-xs text-gray-400 hover:text-pink-600 font-bold">×</button>
+                                        <span class="absolute left-2 top-1 text-xs text-[#d45786] font-bold">⌕</span>
+                                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1 text-xs text-gray-400 hover:text-pink-500 font-bold">×</button>
                                     </div>
-                                    <select id="sortSelect" onchange="renderSites()" class="px-2 py-1 bg-white border border-[#b5748d] rounded text-xs focus:outline-none">
+                                    <select id="sortSelect" onchange="renderSites()" class="px-2 py-1 bg-white border border-[#e69eb9] rounded-md text-xs focus:outline-none">
                                         <option value="newest">최신순</option>
                                         <option value="oldest">오래된순</option>
                                         <option value="title">이름순</option>
@@ -521,7 +526,7 @@
                                     <div id="sitesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     </div>
                                     <div id="emptyState" class="hidden py-8 text-center space-y-2">
-                                        <p class="text-xs font-bold text-[#9e3d63]">조건에 맞는 보물 사이트가 없어요 (；´д｀)</p>
+                                        <p class="text-xs font-bold text-[#b55a7d]">조건에 맞는 보물 사이트가 없어요 (；´д｀)</p>
                                         <button onclick="resetFilters()" class="pixel-btn px-3 py-1 text-xs">전체 보기</button>
                                     </div>
                                 </div>
@@ -530,14 +535,13 @@
                     </div>
 
                     <!-- 브라우저 하단 상태 표시줄 -->
-                    <div class="bg-[#fff3f8] border-t-2 border-[#9c5b74] px-2.5 py-1 flex items-center justify-between text-[10px] text-[#7d495d]">
+                    <div class="bg-[#fff6fa] border-t border-[#eab0c7] px-2.5 py-1 flex items-center justify-between text-[10px] text-[#9c6379]">
                         <span id="currentArchiveTitle">Done :: About This Shrine</span>
                         <span>Internet Zone | 100%</span>
                     </div>
                 </div>
             </main>
 
-            <!-- [부가 창 1 - 우측 상단 3D 인터넷 로고 창 (아담한 사이즈)] -->
             <!-- [부가 창 1 - 우측 상단 3D 인터넷 로고 창] -->
             <div id="win-globe" class="floating-win os-window w-full lg:w-[270px] lg:right-[14px] lg:top-[-6px] z-30">
                 <div class="os-titlebar-sky draggable-handle text-[11px]">
@@ -548,9 +552,9 @@
                     </div>
                 </div>
                 <div id="globe3dContainer"></div>
-                <div class="bg-[#edf8ff] border-t border-[#89b8d4] px-2 py-0.5 flex items-center justify-between text-[10px] text-[#2c5570]">
+                <div class="bg-[#f0f9ff] border-t border-[#b5dcf2] px-2 py-0.5 flex items-center justify-between text-[10px] text-[#467896]">
                     <span class="flex items-center gap-1 font-bold">
-                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#4eb8e8]"></span>
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#68c3ed]"></span>
                         WWW CONNECTED
                     </span>
                 </div>
@@ -565,35 +569,35 @@
                         <span class="win-ctrl-btn">×</span>
                     </div>
                 </div>
-                <div class="p-2 text-[11px] space-y-1 bg-[#fffdfd]">
+                <div class="p-2 text-[11px] space-y-1 bg-[#fffefe]">
                     <div class="flex items-center justify-between">
-                        <span class="text-[#8a566b] font-bold">Online Since:</span>
-                        <span id="siteOpenedDate" class="px-1.5 py-0.2 bg-[#fffbe6] border border-[#d9b854] rounded font-mono font-bold text-[#8a6a14]">
+                        <span class="text-[#9c6379] font-bold">Online Since:</span>
+                        <span id="siteOpenedDate" class="px-1.5 py-0.2 bg-[#fffcf0] border border-[#e6cf85] rounded font-mono font-bold text-[#9c7e28]">
                             2026.12.07
                         </span>
                     </div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[#8a566b] font-bold">Running Days:</span>
-                        <span id="siteRunningDays" class="px-1.5 py-0.2 bg-[#edf8ff] border border-[#7cb8db] rounded font-mono font-bold text-[#2c668c]">
+                        <span class="text-[#9c6379] font-bold">Running Days:</span>
+                        <span id="siteRunningDays" class="px-1.5 py-0.2 bg-[#f0f9ff] border border-[#9fd0eb] rounded font-mono font-bold text-[#437ca1]">
                             D+1일째
                         </span>
                     </div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[#8a566b] font-bold">Visitors:</span>
-                        <span id="hitCounterDisplay" class="px-1.5 py-0.2 bg-[#fff0f5] border border-[#d982a3] rounded font-mono font-bold text-[#c93b70]">
+                        <span class="text-[#9c6379] font-bold">Visitors:</span>
+                        <span id="hitCounterDisplay" class="px-1.5 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
                             000001
                         </span>
                     </div>
                     <div class="flex items-center justify-between">
-                        <span class="text-[#8a566b] font-bold">Saved Links:</span>
-                        <span id="sidebarTotalSites" class="px-1.5 py-0.2 bg-[#edfff5] border border-[#6ec498] rounded font-mono font-bold text-[#28754e]">
+                        <span class="text-[#9c6379] font-bold">Saved Links:</span>
+                        <span id="sidebarTotalSites" class="px-1.5 py-0.2 bg-[#f2fff8] border border-[#92dbb5] rounded font-mono font-bold text-[#3b8a61]">
                             0개
                         </span>
                     </div>
                 </div>
             </div>
 
-            <!-- [부가 창 3 - 우측 하단 방명록 창 (더 넓고 시원하게 확대)] -->
+            <!-- [부가 창 3 - 우측 하단 방명록 창] -->
             <div id="win-guestbook" class="floating-win os-window w-full lg:w-[325px] lg:right-[10px] lg:top-[302px] z-30">
                 <div class="os-titlebar draggable-handle text-[11px]">
                     <span>Guestbook.exe</span>
@@ -610,7 +614,7 @@
                             maxlength="12" 
                             required 
                             placeholder="닉네임" 
-                            class="w-full px-2.5 py-1 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
+                            class="w-full px-2.5 py-1 bg-[#fffafd] border border-[#e69eb9] rounded-md text-xs focus:outline-none focus:border-[#ff85b3]"
                         >
                         <div class="flex gap-1.5">
                             <input 
@@ -619,12 +623,12 @@
                                 maxlength="60" 
                                 required 
                                 placeholder="방명록 한 줄 남기기" 
-                                class="flex-1 min-w-0 px-2.5 py-1 bg-[#fff9fb] border border-[#b5748d] rounded text-xs focus:outline-none focus:border-[#ff699f]"
+                                class="flex-1 min-w-0 px-2.5 py-1 bg-[#fffafd] border border-[#e69eb9] rounded-md text-xs focus:outline-none focus:border-[#ff85b3]"
                             >
                             <button type="submit" class="pixel-btn pixel-btn-pink px-3 py-1 font-bold shrink-0">등록</button>
                         </div>
                     </form>
-                    <div id="guestbookList" class="max-h-[145px] overflow-y-auto space-y-1.5 pt-1.5 border-t border-dotted border-[#e092b0]">
+                    <div id="guestbookList" class="max-h-[145px] overflow-y-auto space-y-1.5 pt-1.5 border-t border-dotted border-[#f0bdd1]">
                         <!-- JS로 방명록 렌더링 -->
                     </div>
                 </div>
@@ -636,41 +640,41 @@
     <!-- ========================================================== -->
     <!-- 클래식 윈도우 Start 팝업 메뉴 (순수 픽셀 SVG 아이콘)         -->
     <!-- ========================================================== -->
-    <div id="startMenuPopup" class="hidden fixed bottom-9 left-2 z-[110] os-window w-56 overflow-hidden shadow-2xl">
+    <div id="startMenuPopup" class="hidden fixed bottom-9 left-2 z-[110] os-window w-56 overflow-hidden shadow-lg">
         <div class="flex">
-            <div class="w-6 bg-[#ff8cb8] border-r border-[#9c5b74] flex items-end justify-center py-2 select-none">
-                <span class="text-[9px] font-bold text-white tracking-widest" style="writing-mode: vertical-rl; transform: rotate(180deg); text-shadow: 1px 1px 0 #9c5b74;">
+            <div class="w-6 bg-[#ff9ec3] border-r border-[#e394b3] flex items-end justify-center py-2 select-none">
+                <span class="text-[9px] font-bold text-white tracking-widest" style="writing-mode: vertical-rl; transform: rotate(180deg); text-shadow: 1px 1px 0 #d46c94;">
                     SHRINE OS 98
                 </span>
             </div>
-            <div class="flex-1 bg-[#fffafd] p-1.5 space-y-0.5 text-xs">
-                <button onclick="switchMainTab('about'); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
-                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><rect x="2" y="2" width="12" height="12" fill="#fff7fa" stroke="#9c5b74" stroke-width="1.5"/><line x1="5" y1="6" x2="11" y2="6" stroke="#d982a3" stroke-width="1.5"/><line x1="5" y1="10" x2="9" y2="10" stroke="#d982a3" stroke-width="1.5"/></svg>
+            <div class="flex-1 bg-[#fffcfe] p-1.5 space-y-0.5 text-xs">
+                <button onclick="switchMainTab('about'); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe8f1] font-bold text-[#9e4769] flex items-center gap-2">
+                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><rect x="2" y="2" width="12" height="12" fill="#fff7fa" stroke="#df8fb0" stroke-width="1.5"/><line x1="5" y1="6" x2="11" y2="6" stroke="#eab0c7" stroke-width="1.5"/><line x1="5" y1="10" x2="9" y2="10" stroke="#eab0c7" stroke-width="1.5"/></svg>
                     <span>About.txt</span>
                 </button>
-                <button onclick="selectCategory('전체'); switchMainTab('archive'); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
-                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><path d="M1 4 H6 L8 6 H15 V13 H1 Z" fill="#ffd6e5" stroke="#9c5b74" stroke-width="1.5"/></svg>
+                <button onclick="selectCategory('전체'); switchMainTab('archive'); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe8f1] font-bold text-[#9e4769] flex items-center gap-2">
+                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><path d="M1 4 H6 L8 6 H15 V13 H1 Z" fill="#ffd9e7" stroke="#df8fb0" stroke-width="1.5"/></svg>
                     <span>Web_Archive</span>
                 </button>
-                <button onclick="selectRandomSite(); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
-                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><circle cx="8" cy="8" r="5.5" fill="#ffd6e5" stroke="#9c5b74" stroke-width="1.5"/><ellipse cx="8" cy="8" rx="7" ry="2.5" transform="rotate(-25 8 8)" fill="none" stroke="#6ec6f0" stroke-width="1.5"/></svg>
+                <button onclick="selectRandomSite(); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe8f1] font-bold text-[#9e4769] flex items-center gap-2">
+                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><circle cx="8" cy="8" r="5.5" fill="#ffd9e7" stroke="#df8fb0" stroke-width="1.5"/><ellipse cx="8" cy="8" rx="7" ry="2.5" transform="rotate(-25 8 8)" fill="none" stroke="#7ccbf2" stroke-width="1.5"/></svg>
                     <span>Random_Surf.exe</span>
                 </button>
-                <button onclick="focusWindow('win-globe'); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
-                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><rect x="2" y="2" width="12" height="12" rx="1.5" fill="#bde6fa" stroke="#5f89a3" stroke-width="1.5"/></svg>
+                <button onclick="focusWindow('win-globe'); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe8f1] font-bold text-[#9e4769] flex items-center gap-2">
+                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><rect x="2" y="2" width="12" height="12" rx="1.5" fill="#ccebfb" stroke="#96c7e3" stroke-width="1.5"/></svg>
                     <span>Internet_Globe_3D.exe</span>
                 </button>
-                <button onclick="focusWindow('win-guestbook'); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe0ec] font-bold text-[#6e2d47] flex items-center gap-2">
-                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><rect x="2" y="3" width="12" height="9" rx="1.5" fill="#ffe0ec" stroke="#9c5b74" stroke-width="1.5"/><path d="M5 12 L4 14 L8 12" fill="#ffe0ec" stroke="#9c5b74" stroke-width="1.2"/></svg>
+                <button onclick="focusWindow('win-guestbook'); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe8f1] font-bold text-[#9e4769] flex items-center gap-2">
+                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><rect x="2" y="3" width="12" height="9" rx="1.5" fill="#ffe6f0" stroke="#df8fb0" stroke-width="1.5"/><path d="M5 12 L4 14 L8 12" fill="#ffe6f0" stroke="#df8fb0" stroke-width="1.2"/></svg>
                     <span>Guestbook.exe</span>
                 </button>
-                <div class="border-t border-dashed border-[#e092b0] my-1"></div>
-                <button onclick="copyShareLink(); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe0ec] text-[#8a566b] font-bold flex items-center gap-2">
-                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><rect x="4" y="4" width="8" height="8" fill="#ffffff" stroke="#9c5b74" stroke-width="1.5"/><rect x="2" y="2" width="8" height="8" fill="#fff0f5" stroke="#9c5b74" stroke-width="1.5"/></svg>
+                <div class="border-t border-dashed border-[#f0bdd1] my-1"></div>
+                <button onclick="copyShareLink(); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe8f1] text-[#9c6379] font-bold flex items-center gap-2">
+                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><rect x="4" y="4" width="8" height="8" fill="#ffffff" stroke="#df8fb0" stroke-width="1.5"/><rect x="2" y="2" width="8" height="8" fill="#fff4f8" stroke="#df8fb0" stroke-width="1.5"/></svg>
                     <span>Copy_Site_URL</span>
                 </button>
-                <button onclick="openAdminModal(); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe0ec] text-[#c93b70] font-bold flex items-center gap-2">
-                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><circle cx="6" cy="8" r="3" fill="#ffd6e5" stroke="#9c5b74" stroke-width="1.5"/><line x1="9" y1="8" x2="14" y2="8" stroke="#9c5b74" stroke-width="1.5"/><line x1="12" y1="8" x2="12" y2="11" stroke="#9c5b74" stroke-width="1.5"/></svg>
+                <button onclick="openAdminModal(); closeStartMenu();" class="w-full text-left px-2 py-1 rounded hover:bg-[#ffe8f1] text-[#d45786] font-bold flex items-center gap-2">
+                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5 shrink-0"><circle cx="6" cy="8" r="3" fill="#ffd9e7" stroke="#df8fb0" stroke-width="1.5"/><line x1="9" y1="8" x2="14" y2="8" stroke="#df8fb0" stroke-width="1.5"/><line x1="12" y1="8" x2="12" y2="11" stroke="#df8fb0" stroke-width="1.5"/></svg>
                     <span>Owner_Login.key</span>
                 </button>
             </div>
@@ -680,62 +684,62 @@
     <!-- ========================================================== -->
     <!-- 하단 클래식 OS 작업 표시줄 (화면 맨 아래 끝에 꽉 차게 고정)   -->
     <!-- ========================================================== -->
-    <footer id="osTaskbar" class="fixed bottom-0 left-0 right-0 z-[100] border-t-2 border-[#9c5b74] px-3 py-1 bg-[#ffd9e8] shadow-[inset_0_1px_0_#ffffff] flex items-center justify-between gap-2 text-[11px]">
+    <footer id="osTaskbar" class="fixed bottom-0 left-0 right-0 z-[100] border-t border-[#e394b3] px-3 py-1 bg-[#ffe0ec] shadow-[inset_0_1px_0_#ffffff] flex items-center justify-between gap-2 text-[11px]">
         <div class="flex items-center gap-2">
             <button id="startMenuBtn" onclick="toggleStartMenu(event)" class="pixel-btn pixel-btn-pink px-2.5 py-0.5 font-bold flex items-center gap-1.5">
-                <svg viewBox="0 0 12 12" class="w-3 h-3 shrink-0"><rect x="1" y="1" width="4" height="4" fill="#ffffff"/><rect x="7" y="1" width="4" height="4" fill="#ffe6f0"/><rect x="1" y="7" width="4" height="4" fill="#bde6fa"/><rect x="7" y="7" width="4" height="4" fill="#ffffff"/></svg>
+                <svg viewBox="0 0 12 12" class="w-3 h-3 shrink-0"><rect x="1" y="1" width="4" height="4" fill="#ffffff"/><rect x="7" y="1" width="4" height="4" fill="#ffe6f0"/><rect x="1" y="7" width="4" height="4" fill="#ccebfb"/><rect x="7" y="7" width="4" height="4" fill="#ffffff"/></svg>
                 <span>Start</span>
             </button>
-            <span class="hidden sm:inline-block px-2 py-0.2 bg-white border border-[#b5748d] rounded text-[#6e2d47] font-bold shadow-[inset_1px_1px_0_#ffe6f0]">
+            <span id="taskbarSiteName" class="hidden sm:inline-block px-2 py-0.2 bg-white border border-[#e69eb9] rounded text-[#9e4769] font-bold shadow-[inset_1px_1px_0_#fff0f6]">
                 My Little Web Shrine OS
             </span>
         </div>
         <div class="flex items-center gap-2">
-            <span id="footerAuthStatus" class="text-[#7d495d] font-bold">모드: 방문자 (읽기 전용)</span>
-            <span id="taskbarClock" class="px-2 py-0.2 bg-white border border-[#b5748d] rounded font-mono font-bold text-[#6e2d47]">12:00 PM</span>
+            <span id="footerAuthStatus" class="text-[#9c6379] font-bold">모드: 방문자 (읽기 전용)</span>
+            <span id="taskbarClock" class="px-2 py-0.2 bg-white border border-[#e69eb9] rounded font-mono font-bold text-[#9e4769]">12:00 PM</span>
         </div>
     </footer>
 
     <!-- ========================================================== -->
     <!-- 모달 1: 새 사이트 등록 / 수정 (주인장 전용)                 -->
     <!-- ========================================================== -->
-    <div id="siteModal" class="hidden fixed inset-0 z-[120] bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-3">
+    <div id="siteModal" class="hidden fixed inset-0 z-[120] bg-black/30 backdrop-blur-[1px] flex items-center justify-center p-3">
         <div class="os-window max-w-md w-full shadow-xl">
             <div class="os-titlebar text-xs">
                 <span id="modalTitle">새 보물 사이트 등록하기</span>
                 <button onclick="closeSiteModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
             </div>
 
-            <form id="siteForm" onsubmit="handleSiteSubmit(event)" class="p-4 space-y-3 text-xs bg-[#fffdfd]">
+            <form id="siteForm" onsubmit="handleSiteSubmit(event)" class="p-4 space-y-3 text-xs bg-[#fffefe]">
                 <input type="hidden" id="editSiteId">
 
                 <div>
-                    <label class="block font-bold mb-1 text-[#6e2d47]">사이트 주소 (URL) <span class="text-pink-600">*</span></label>
-                    <input type="url" id="siteUrl" required placeholder="https://neal.fun" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                    <label class="block font-bold mb-1 text-[#9e4769]">사이트 주소 (URL) <span class="text-pink-500">*</span></label>
+                    <input type="url" id="siteUrl" required placeholder="https://neal.fun" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                 </div>
 
                 <div>
-                    <label class="block font-bold mb-1 text-[#6e2d47]">사이트 이름 <span class="text-pink-600">*</span></label>
-                    <input type="text" id="siteTitle" required placeholder="예: Neal.fun - 신기한 웹 실험실" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                    <label class="block font-bold mb-1 text-[#9e4769]">사이트 이름 <span class="text-pink-500">*</span></label>
+                    <input type="text" id="siteTitle" required placeholder="예: Neal.fun - 신기한 웹 실험실" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                 </div>
 
                 <div>
-                    <label class="block font-bold mb-1 text-[#6e2d47]">폴더 (카테고리) <span class="text-pink-600">*</span></label>
-                    <select id="siteCategory" required class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                    <label class="block font-bold mb-1 text-[#9e4769]">폴더 (카테고리) <span class="text-pink-500">*</span></label>
+                    <select id="siteCategory" required class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                     </select>
                 </div>
 
                 <div>
-                    <label class="block font-bold mb-1 text-[#6e2d47]">주인장 한 줄 코멘트 <span class="text-pink-600">*</span></label>
-                    <textarea id="siteDesc" rows="3" required placeholder="이 사이트가 왜 재밌는지 메모를 남겨주세요" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f] resize-none"></textarea>
+                    <label class="block font-bold mb-1 text-[#9e4769]">주인장 한 줄 코멘트 <span class="text-pink-500">*</span></label>
+                    <textarea id="siteDesc" rows="3" required placeholder="이 사이트가 왜 재밌는지 메모를 남겨주세요" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3] resize-none"></textarea>
                 </div>
 
                 <div>
-                    <label class="block font-bold mb-1 text-[#6e2d47]">해시태그 (쉼표로 구분)</label>
-                    <input type="text" id="siteTags" placeholder="예: 레트로, 시간순삭, 무료툴, 추천" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                    <label class="block font-bold mb-1 text-[#9e4769]">해시태그 (쉼표로 구분)</label>
+                    <input type="text" id="siteTags" placeholder="예: 레트로, 시간순삭, 무료툴, 추천" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                 </div>
 
-                <div class="pt-2 flex items-center justify-end gap-2 border-t border-dashed border-[#e092b0]">
+                <div class="pt-2 flex items-center justify-end gap-2 border-t border-dashed border-[#f0bdd1]">
                     <button type="button" onclick="closeSiteModal()" class="pixel-btn px-3.5 py-1.5">취소</button>
                     <button type="submit" id="saveSiteBtn" class="pixel-btn pixel-btn-pink px-4 py-1.5 font-bold">저장하기</button>
                 </div>
@@ -746,18 +750,18 @@
     <!-- ========================================================== -->
     <!-- 모달 2: 새 폴더 만들기 (주인장 전용)                        -->
     <!-- ========================================================== -->
-    <div id="folderModal" class="hidden fixed inset-0 z-[120] bg-black/40 flex items-center justify-center p-3">
+    <div id="folderModal" class="hidden fixed inset-0 z-[120] bg-black/30 flex items-center justify-center p-3">
         <div class="os-window max-w-sm w-full shadow-xl">
             <div class="os-titlebar text-xs">
                 <span>새 폴더(카테고리) 만들기</span>
                 <button onclick="closeFolderModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
             </div>
-            <form onsubmit="handleFolderSubmit(event)" class="p-4 space-y-3 text-xs bg-[#fffdfd]">
+            <form onsubmit="handleFolderSubmit(event)" class="p-4 space-y-3 text-xs bg-[#fffefe]">
                 <div>
-                    <label class="block font-bold mb-1 text-[#6e2d47]">새 폴더 이름</label>
-                    <input type="text" id="newFolderName" required maxlength="18" placeholder="예: 픽셀_아트워크" class="w-full px-2.5 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none">
+                    <label class="block font-bold mb-1 text-[#9e4769]">새 폴더 이름</label>
+                    <input type="text" id="newFolderName" required maxlength="18" placeholder="예: 픽셀_아트워크" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none">
                 </div>
-                <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#e092b0]">
+                <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
                     <button type="button" onclick="closeFolderModal()" class="pixel-btn px-3 py-1">취소</button>
                     <button type="submit" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">만들기</button>
                 </div>
@@ -766,18 +770,38 @@
     </div>
 
     <!-- ========================================================== -->
-    <!-- 모달 3: 삭제 확인 모달                                      -->
+    <!-- 모달 2-B: 폴더 삭제 확인 모달 (주인장 전용)                 -->
     <!-- ========================================================== -->
-    <div id="deleteModal" class="hidden fixed inset-0 z-[120] bg-black/40 flex items-center justify-center p-3">
+    <div id="deleteFolderModal" class="hidden fixed inset-0 z-[120] bg-black/30 flex items-center justify-center p-3">
+        <div class="os-window max-w-sm w-full shadow-xl">
+            <div class="os-titlebar text-xs">
+                <span>폴더 삭제 확인</span>
+                <button onclick="closeDeleteFolderModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
+            </div>
+            <div class="p-4 text-xs bg-[#fffefe] space-y-3">
+                <p id="deleteFolderTargetTitle" class="font-bold text-[#d45786]">이 폴더를 삭제할까요?</p>
+                <p id="deleteFolderDesc" class="text-[#825667]">폴더 안의 사이트는 삭제되지 않고 다른 폴더로 안전하게 이동됩니다.</p>
+                <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
+                    <button onclick="closeDeleteFolderModal()" class="pixel-btn px-3 py-1">취소</button>
+                    <button onclick="confirmDeleteFolder()" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">폴더 삭제</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 모달 3: 사이트 삭제 확인 모달                               -->
+    <!-- ========================================================== -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-[120] bg-black/30 flex items-center justify-center p-3">
         <div class="os-window max-w-sm w-full shadow-xl">
             <div class="os-titlebar text-xs">
                 <span>보물 삭제 확인</span>
                 <button onclick="closeDeleteModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
             </div>
-            <div class="p-4 text-xs bg-[#fffdfd] space-y-3">
-                <p id="deleteTargetTitle" class="font-bold text-[#9e3d63]">이 사이트를 목록에서 삭제할까요?</p>
-                <p class="text-[#8a566b]">삭제하면 방문자 화면에서도 즉시 사라집니다.</p>
-                <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#e092b0]">
+            <div class="p-4 text-xs bg-[#fffefe] space-y-3">
+                <p id="deleteTargetTitle" class="font-bold text-[#d45786]">이 사이트를 목록에서 삭제할까요?</p>
+                <p class="text-[#825667]">삭제하면 방문자 화면에서도 즉시 사라집니다.</p>
+                <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
                     <button onclick="closeDeleteModal()" class="pixel-btn px-3 py-1">취소</button>
                     <button onclick="confirmDeleteSite()" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">삭제하기</button>
                 </div>
@@ -788,14 +812,49 @@
     <!-- ========================================================== -->
     <!-- 모달 4: 주인장(관리자) 비밀번호 설정 & 로그인               -->
     <!-- ========================================================== -->
-    <div id="adminModal" class="hidden fixed inset-0 z-[120] bg-black/40 flex items-center justify-center p-3">
+    <div id="adminModal" class="hidden fixed inset-0 z-[120] bg-black/30 flex items-center justify-center p-3">
         <div class="os-window max-w-md w-full shadow-xl">
             <div class="os-titlebar text-xs">
                 <span>Owner_Login.exe (주인장 인증)</span>
                 <button onclick="closeAdminModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
             </div>
-            <div id="adminModalBody" class="p-4 text-xs bg-[#fffdfd] space-y-3">
+            <div id="adminModalBody" class="p-4 text-xs bg-[#fffefe] space-y-3">
             </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 모달 5: 브라우저 타이틀명 & 파비콘 설정 (주인장 전용)       -->
+    <!-- ========================================================== -->
+    <div id="siteSettingsModal" class="hidden fixed inset-0 z-[120] bg-black/30 flex items-center justify-center p-3">
+        <div class="os-window max-w-md w-full shadow-xl">
+            <div class="os-titlebar text-xs">
+                <span>Title_&_Favicon_Settings.exe</span>
+                <button onclick="closeSiteSettingsModal()" class="pixel-btn px-2 py-0.5 text-xs font-bold">×</button>
+            </div>
+            <form onsubmit="handleSiteSettingsSubmit(event)" class="p-4 text-xs bg-[#fffefe] space-y-3">
+                <div>
+                    <label class="block font-bold mb-1 text-[#9e4769]">브라우저 & 홈페이지 타이틀명</label>
+                    <input type="text" id="settingSiteNameInput" required maxlength="32" placeholder="예: My Little Web Shrine" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#9e4769]">파비콘 선택 (픽셀 아이콘 프리셋)</label>
+                    <div id="faviconPresetGrid" class="grid grid-cols-4 gap-2">
+                        <!-- JS로 파비콘 프리셋 렌더링 -->
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold mb-1 text-[#9e4769]">또는 직접 파비콘 이미지 URL 입력 (선택)</label>
+                    <input type="url" id="settingCustomFaviconInput" placeholder="https://example.com/favicon.png (비워두면 위 선택 아이콘 적용)" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
+                    <button type="button" onclick="closeSiteSettingsModal()" class="pixel-btn px-3 py-1">취소</button>
+                    <button type="submit" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">적용하기</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1050,6 +1109,29 @@
         ];
 
         const DEFAULT_ADMIN_PASSCODE = '1234';
+        const DEFAULT_SITE_TITLE = 'My Little Web Shrine';
+        const FAVICON_PRESETS = [
+            {
+                id: 'globe',
+                label: '인터넷 e',
+                url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ffb8d6' stroke='%23e082a6' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='6' transform='rotate(-25 16 16)' fill='none' stroke='%236ec6f0' stroke-width='2.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' fill='%23ffffff' font-weight='bold'%3Ee%3C/text%3E%3C/svg%3E"
+            },
+            {
+                id: 'heart',
+                label: '핑크 하트',
+                url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 27 C16 27 5 19 5 11.5 C5 8 7.8 5.5 11 5.5 C13.2 5.5 15 6.8 16 8.5 C17 6.8 18.8 5.5 21 5.5 C24.2 5.5 27 8 27 11.5 C27 19 16 27 16 27 Z' fill='%23ff8ab4' stroke='%23d96490' stroke-width='2'/%3E%3C/svg%3E"
+            },
+            {
+                id: 'star',
+                label: '파스텔 별',
+                url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 20,12 29,13 22,19 24,28 16,23 8,28 10,19 3,13 12,12' fill='%23ffe082' stroke='%23e09f3e' stroke-width='2'/%3E%3C/svg%3E"
+            },
+            {
+                id: 'folder',
+                label: '보물 폴더',
+                url: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 9 L12 9 L15 12 L29 12 L29 26 L3 26 Z' fill='%23ffd9e7' stroke='%23df8fb0' stroke-width='2'/%3E%3Crect x='3' y='13' width='26' height='13' fill='%23ffecf3' stroke='%23df8fb0' stroke-width='2'/%3E%3C/svg%3E"
+            }
+        ];
 
         let state = {
             sites: [...DEFAULT_SITES],
@@ -1058,7 +1140,11 @@
             selectedCategory: '전체',
             isOwner: false,
             adminPasscode: DEFAULT_ADMIN_PASSCODE,
+            siteTitle: DEFAULT_SITE_TITLE,
+            faviconPreset: 'globe',
+            customFaviconUrl: '',
             deleteTargetId: null,
+            deleteFolderName: null,
             useFirebase: false,
             db: null,
             appId: 'default-app-id'
@@ -1100,11 +1186,18 @@
                 const savedCats = localStorage.getItem('shrine_cats_v1');
                 const savedGb = localStorage.getItem('shrine_gb_v1');
                 const savedPass = localStorage.getItem('shrine_pass_v1');
+                const savedBranding = localStorage.getItem('shrine_branding_v1');
 
                 if (savedSites) state.sites = JSON.parse(savedSites);
                 if (savedCats) state.categories = JSON.parse(savedCats);
                 if (savedGb) state.guestbook = JSON.parse(savedGb);
                 state.adminPasscode = savedPass || DEFAULT_ADMIN_PASSCODE;
+                if (savedBranding) {
+                    const b = JSON.parse(savedBranding);
+                    if (b.siteTitle) state.siteTitle = b.siteTitle;
+                    if (b.faviconPreset) state.faviconPreset = b.faviconPreset;
+                    state.customFaviconUrl = b.customFaviconUrl || '';
+                }
 
                 let hits = parseInt(localStorage.getItem('shrine_hits_v1') || '1', 10) + 1;
                 localStorage.setItem('shrine_hits_v1', String(hits));
@@ -1112,6 +1205,7 @@
             } catch (e) {
                 console.error(e);
             }
+            applySiteBranding();
             renderAll();
         }
 
@@ -1123,6 +1217,11 @@
                 if (state.adminPasscode) {
                     localStorage.setItem('shrine_pass_v1', state.adminPasscode);
                 }
+                localStorage.setItem('shrine_branding_v1', JSON.stringify({
+                    siteTitle: state.siteTitle,
+                    faviconPreset: state.faviconPreset,
+                    customFaviconUrl: state.customFaviconUrl
+                }));
             } catch (e) {
                 console.error(e);
             }
@@ -1149,13 +1248,20 @@
                     const data = snap.data();
                     if (data.categories) state.categories = data.categories;
                     state.adminPasscode = data.adminPasscode || DEFAULT_ADMIN_PASSCODE;
+                    if (data.siteTitle) state.siteTitle = data.siteTitle;
+                    if (data.faviconPreset) state.faviconPreset = data.faviconPreset;
+                    state.customFaviconUrl = data.customFaviconUrl || '';
                 } else {
                     state.adminPasscode = DEFAULT_ADMIN_PASSCODE;
                     await setDoc(metaDoc('settings'), {
                         categories: DEFAULT_CATEGORIES,
-                        adminPasscode: DEFAULT_ADMIN_PASSCODE
+                        adminPasscode: DEFAULT_ADMIN_PASSCODE,
+                        siteTitle: DEFAULT_SITE_TITLE,
+                        faviconPreset: 'globe',
+                        customFaviconUrl: ''
                     });
                 }
+                applySiteBranding();
                 renderAll();
             }, (err) => console.error(err));
 
@@ -1177,6 +1283,30 @@
         // ==========================================
         // 2. UI 렌더링 함수들
         // ==========================================
+        function applySiteBranding() {
+            const titleText = state.siteTitle || DEFAULT_SITE_TITLE;
+            document.title = `★ ${titleText} ★`;
+            const headerEl = document.getElementById('mainSiteHeaderTitle');
+            const winTitleEl = document.getElementById('browserWindowTitle');
+            const aboutHeadingEl = document.getElementById('aboutCardHeading');
+            const taskbarEl = document.getElementById('taskbarSiteName');
+
+            if (headerEl) headerEl.textContent = titleText;
+            if (winTitleEl) winTitleEl.textContent = `${titleText} - Internet Explorer`;
+            if (aboutHeadingEl) aboutHeadingEl.textContent = titleText;
+            if (taskbarEl) taskbarEl.textContent = `${titleText} OS`;
+
+            const preset = FAVICON_PRESETS.find(p => p.id === state.faviconPreset) || FAVICON_PRESETS[0];
+            const faviconHref = state.customFaviconUrl ? state.customFaviconUrl : preset.url;
+            const linkEl = document.getElementById('dynamicFavicon');
+            if (linkEl) linkEl.href = faviconHref;
+
+            const badgeEl = document.getElementById('browserTitleFaviconBadge');
+            if (badgeEl) {
+                badgeEl.innerHTML = `<img src="${escapeHtml(faviconHref)}" alt="favicon" class="w-3.5 h-3.5 object-contain" onerror="this.outerHTML='<span class=\\'text-[10px] text-[#589ec9] font-bold\\'>e</span>'">`;
+            }
+        }
+
         function renderAll() {
             renderCategories();
             renderSites();
@@ -1200,22 +1330,35 @@
 
             const allBtn = document.getElementById('cat-btn-전체');
             if (state.selectedCategory === '전체') {
-                allBtn.className = 'w-full text-left px-2 py-1 rounded flex items-center justify-between bg-[#ffe0ec] font-bold text-[#c93b70]';
+                allBtn.className = 'w-full text-left px-2 py-1 rounded flex items-center justify-between bg-[#ffe6f0] font-bold text-[#d45786]';
             } else {
-                allBtn.className = 'w-full text-left px-2 py-1 rounded flex items-center justify-between hover:bg-[#fff0f5] text-[#593b47]';
+                allBtn.className = 'w-full text-left px-2 py-1 rounded flex items-center justify-between hover:bg-[#fff2f7] text-[#6b4856]';
             }
 
             listEl.innerHTML = state.categories.map(cat => {
                 const count = state.sites.filter(s => s.category === cat).length;
                 const isActive = state.selectedCategory === cat;
+                const deleteBtn = state.isOwner ? `
+                    <button
+                        type="button"
+                        onclick="event.stopPropagation(); openDeleteFolderModal('${escapeHtml(cat)}');"
+                        title="폴더 삭제"
+                        class="ml-1 px-1 rounded text-[10px] text-[#d45786] hover:bg-[#ffd6e7] font-bold shrink-0"
+                    >×</button>
+                ` : '';
+
                 return `
-                    <button 
-                        onclick="selectCategory('${escapeHtml(cat)}'); switchMainTab('archive');"
-                        class="w-full text-left px-2 py-1 rounded flex items-center justify-between transition ${isActive ? 'bg-[#ffe0ec] font-bold text-[#c93b70]' : 'hover:bg-[#fff0f5] text-[#593b47]'}"
-                    >
-                        <span class="truncate">${escapeHtml(cat)}</span>
-                        <span class="text-[10px] text-[#8a566b]">(${count})</span>
-                    </button>
+                    <div class="w-full rounded flex items-center justify-between transition ${isActive ? 'bg-[#ffe6f0] font-bold text-[#d45786]' : 'hover:bg-[#fff2f7] text-[#6b4856]'}">
+                        <button 
+                            type="button"
+                            onclick="selectCategory('${escapeHtml(cat)}'); switchMainTab('archive');"
+                            class="flex-1 min-w-0 text-left px-2 py-1 flex items-center justify-between gap-1"
+                        >
+                            <span class="truncate">${escapeHtml(cat)}</span>
+                            <span class="text-[10px] text-[#a36d82] shrink-0">(${count})</span>
+                        </button>
+                        ${deleteBtn}
+                    </div>
                 `;
             }).join('');
 
@@ -1248,8 +1391,6 @@
                 filtered.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'ko'));
             }
 
-            document.getElementById('archiveResultBadge').textContent = `${filtered.length} ITEMS`;
-
             if (filtered.length === 0) {
                 container.classList.add('hidden');
                 emptyState.classList.remove('hidden');
@@ -1263,13 +1404,13 @@
                 let domain = '';
                 try { domain = new URL(site.url).hostname.replace('www.', ''); } catch { domain = site.url; }
                 const tagsHtml = (site.tags || []).map(tag => 
-                    `<span onclick="searchByTag('${escapeHtml(tag)}')" class="cursor-pointer px-1.5 py-0.5 bg-[#fff0f5] hover:bg-[#ffd6e5] border border-[#e092b0] rounded text-[10px] text-[#9e3d63]">#${escapeHtml(tag)}</span>`
+                    `<span onclick="searchByTag('${escapeHtml(tag)}')" class="cursor-pointer px-1.5 py-0.5 bg-[#fff4f8] hover:bg-[#ffdfec] border border-[#ebb0c7] rounded text-[10px] text-[#b55a7d]">#${escapeHtml(tag)}</span>`
                 ).join('');
 
                 const adminBtns = state.isOwner ? `
                     <div class="flex items-center gap-1 ml-2 shrink-0">
                         <button onclick="openSiteModal('${site.id}')" class="pixel-btn px-2 py-0.5 text-[10px]">수정</button>
-                        <button onclick="openDeleteModal('${site.id}')" class="pixel-btn px-2 py-0.5 text-[10px] text-rose-600">삭제</button>
+                        <button onclick="openDeleteModal('${site.id}')" class="pixel-btn px-2 py-0.5 text-[10px] text-rose-500">삭제</button>
                     </div>
                 ` : '';
 
@@ -1278,19 +1419,19 @@
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="px-1.5 py-0.2 bg-[#edf8ff] border border-[#7cb8db] rounded text-[10px] font-bold text-[#2c668c]">
+                                    <span class="px-1.5 py-0.2 bg-[#f0f9ff] border border-[#9fd0eb] rounded text-[10px] font-bold text-[#437ca1]">
                                         ${escapeHtml(site.category)}
                                     </span>
-                                    <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-xs text-[#c93b70] hover:underline truncate">
+                                    <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-xs text-[#d45786] hover:underline truncate">
                                         ${escapeHtml(site.title)}
                                     </a>
                                 </div>
-                                <p class="text-[10px] font-mono text-[#8a566b] truncate mt-0.5">${escapeHtml(domain)}</p>
+                                <p class="text-[10px] font-mono text-[#a36d82] truncate mt-0.5">${escapeHtml(domain)}</p>
                             </div>
                             ${adminBtns}
                         </div>
 
-                        <p class="text-[11px] text-[#593b47] leading-relaxed bg-[#fff9fb] p-1.5 rounded border border-dashed border-[#f2b8ce]">
+                        <p class="text-[11px] text-[#6b4856] leading-relaxed bg-[#fffafd] p-1.5 rounded border border-dashed border-[#f2c4d6]">
                             ${escapeHtml(site.description)}
                         </p>
 
@@ -1308,12 +1449,12 @@
         function renderGuestbook() {
             const listEl = document.getElementById('guestbookList');
             listEl.innerHTML = state.guestbook.map(entry => `
-                <div class="bg-[#fff9fb] border border-[#f2b8ce] rounded p-2">
+                <div class="bg-[#fffafd] border border-[#f2c4d6] rounded-md p-2">
                     <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-bold text-[#c93b70]">${escapeHtml(entry.name)}</span>
-                        <span class="text-[#8a566b]">${escapeHtml(entry.createdAt || '오늘')}</span>
+                        <span class="font-bold text-[#d45786]">${escapeHtml(entry.name)}</span>
+                        <span class="text-[#a36d82]">${escapeHtml(entry.createdAt || '오늘')}</span>
                     </div>
-                    <p class="text-xs text-[#593b47] mt-0.5 leading-snug break-words">${escapeHtml(entry.message)}</p>
+                    <p class="text-xs text-[#6b4856] mt-0.5 leading-snug break-words">${escapeHtml(entry.message)}</p>
                 </div>
             `).join('');
         }
@@ -1515,6 +1656,7 @@
             document.getElementById('addFolderBtn').classList.toggle('hidden', !active);
             document.getElementById('navOwnerBtn').textContent = active ? 'Admin_ON' : 'Owner_Login';
             document.getElementById('footerAuthStatus').textContent = active ? '모드: 주인장 (편집 가능)' : '모드: 방문자 (읽기 전용)';
+            renderCategories();
             renderSites();
         }
 
@@ -1615,6 +1757,114 @@
             }
             closeFolderModal();
             showToast(`[${name}] 폴더가 생성되었습니다!`);
+        };
+
+        window.openDeleteFolderModal = function(folderName) {
+            if (!state.isOwner) return;
+            if (state.categories.length <= 1) {
+                showToast('최소 1개의 폴더는 남아 있어야 해요!');
+                return;
+            }
+            state.deleteFolderName = folderName;
+            const affectedCount = state.sites.filter(s => s.category === folderName).length;
+            const fallbackFolder = state.categories.find(c => c !== folderName) || '기타';
+            document.getElementById('deleteFolderTargetTitle').textContent = `[${folderName}] 폴더를 삭제할까요?`;
+            document.getElementById('deleteFolderDesc').textContent = affectedCount > 0
+                ? `이 폴더 안의 사이트 ${affectedCount}개는 [${fallbackFolder}] 폴더로 자동 이동됩니다.`
+                : '비어 있는 폴더입니다. 바로 삭제됩니다.';
+            document.getElementById('deleteFolderModal').classList.remove('hidden');
+        };
+
+        window.closeDeleteFolderModal = function() {
+            state.deleteFolderName = null;
+            document.getElementById('deleteFolderModal').classList.add('hidden');
+        };
+
+        window.confirmDeleteFolder = async function() {
+            if (!state.isOwner || !state.deleteFolderName) return;
+            const targetFolder = state.deleteFolderName;
+            const fallbackFolder = state.categories.find(c => c !== targetFolder) || '기타';
+
+            state.categories = state.categories.filter(c => c !== targetFolder);
+            if (state.selectedCategory === targetFolder) {
+                state.selectedCategory = '전체';
+            }
+
+            const affectedSites = state.sites.filter(s => s.category === targetFolder);
+            state.sites = state.sites.map(s => s.category === targetFolder ? { ...s, category: fallbackFolder } : s);
+
+            if (state.useFirebase) {
+                await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'meta', 'settings'), { categories: state.categories }, { merge: true });
+                for (const s of affectedSites) {
+                    await updateDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'sites', s.id), { category: fallbackFolder });
+                }
+            } else {
+                saveLocalFallback();
+                renderAll();
+            }
+
+            closeDeleteFolderModal();
+            showToast(`[${targetFolder}] 폴더가 삭제되었습니다.`);
+        };
+
+        window.openSiteSettingsModal = function() {
+            if (!state.isOwner) return;
+            document.getElementById('settingSiteNameInput').value = state.siteTitle || DEFAULT_SITE_TITLE;
+            document.getElementById('settingCustomFaviconInput').value = state.customFaviconUrl || '';
+            renderFaviconPresets();
+            document.getElementById('siteSettingsModal').classList.remove('hidden');
+        };
+
+        window.closeSiteSettingsModal = function() {
+            document.getElementById('siteSettingsModal').classList.add('hidden');
+        };
+
+        window.selectFaviconPreset = function(presetId) {
+            state.faviconPreset = presetId;
+            document.getElementById('settingCustomFaviconInput').value = '';
+            renderFaviconPresets();
+        };
+
+        function renderFaviconPresets() {
+            const grid = document.getElementById('faviconPresetGrid');
+            if (!grid) return;
+            grid.innerHTML = FAVICON_PRESETS.map(p => {
+                const selected = state.faviconPreset === p.id && !document.getElementById('settingCustomFaviconInput').value;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectFaviconPreset('${p.id}')"
+                        class="p-2 rounded-md border flex flex-col items-center gap-1 transition ${selected ? 'bg-[#ffe6f0] border-[#ff85b3] font-bold text-[#d45786]' : 'bg-white border-[#ebb0c7] hover:bg-[#fff5f9] text-[#6b4856]'}"
+                    >
+                        <img src="${p.url}" alt="${p.label}" class="w-5 h-5">
+                        <span class="text-[10px]">${p.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.handleSiteSettingsSubmit = async function(e) {
+            e.preventDefault();
+            if (!state.isOwner) return;
+            const newTitle = document.getElementById('settingSiteNameInput').value.trim() || DEFAULT_SITE_TITLE;
+            const customUrl = document.getElementById('settingCustomFaviconInput').value.trim();
+
+            state.siteTitle = newTitle;
+            state.customFaviconUrl = customUrl;
+
+            if (state.useFirebase) {
+                await setDoc(doc(state.db, 'artifacts', state.appId, 'public', 'data', 'meta', 'settings'), {
+                    siteTitle: state.siteTitle,
+                    faviconPreset: state.faviconPreset,
+                    customFaviconUrl: state.customFaviconUrl
+                }, { merge: true });
+            } else {
+                saveLocalFallback();
+            }
+
+            applySiteBranding();
+            closeSiteSettingsModal();
+            showToast('브라우저 타이틀과 파비콘이 변경되었습니다!');
         };
 
         window.openDeleteModal = function(siteId) {
