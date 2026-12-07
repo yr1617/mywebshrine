@@ -1292,14 +1292,14 @@
         // ==========================================
         function applySiteBranding() {
             const titleText = (state.siteTitle || DEFAULT_SITE_TITLE).trim();
-            document.title = `★ ${titleText} ★`;
+            document.title = titleText;
             const pageTitleEl = document.getElementById('pageTitleTag');
             const headerEl = document.getElementById('mainSiteHeaderTitle');
             const winTitleEl = document.getElementById('browserWindowTitle');
             const aboutHeadingEl = document.getElementById('aboutCardHeading');
             const taskbarEl = document.getElementById('taskbarSiteName');
 
-            if (pageTitleEl) pageTitleEl.textContent = `★ ${titleText} ★`;
+            if (pageTitleEl) pageTitleEl.textContent = titleText;
             if (headerEl) headerEl.textContent = titleText;
             if (winTitleEl) winTitleEl.textContent = `${titleText} - Internet Explorer`;
             if (aboutHeadingEl) aboutHeadingEl.textContent = titleText;
