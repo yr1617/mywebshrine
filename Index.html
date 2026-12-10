@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitleTag">★ My Little Web Shrine ★ - 나의 작은 웹 보물창고</title>
+    <title id="pageTitleTag">My Little Web Shrine</title>
     <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ffb8d6' stroke='%23e082a6' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='6' transform='rotate(-25 16 16)' fill='none' stroke='%236ec6f0' stroke-width='2.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' fill='%23ffffff' font-weight='bold'%3Ee%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Three.js (3D 인터넷 지구본 회전용) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- 레트로 픽셀 & 장식 로고 웹폰트 -->
+    <!-- 레트로 픽셀(메뉴/UI) + 고가독성 본문(Pretendard) + 장식 로고 웹폰트 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&display=swap" rel="stylesheet">
     <style>
         @font-face {
             font-family: 'DungGeunMo';
@@ -39,14 +40,19 @@
         body {
             font-family: 'Galmuri11', 'DungGeunMo', sans-serif;
             color: var(--text-main);
-            /* Y2K 파스텔 핑크 OS 바탕화면 깅엄 + 픽셀 도트 패턴 */
             background-color: #ffe3ee;
             background-image:
                 linear-gradient(90deg, rgba(255, 255, 255, 0.58) 50%, transparent 50%),
                 linear-gradient(rgba(255, 255, 255, 0.58) 50%, transparent 50%),
                 radial-gradient(#f5a4c2 1.3px, transparent 1.3px);
             background-size: 28px 28px, 28px 28px, 14px 14px;
-            -webkit-font-smoothing: none;
+        }
+
+        /* 본문·설명·방명록·입력창 전용 고가독성 산세리프 폰트 */
+        .readable-body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            letter-spacing: -0.01em;
         }
 
         /* 부드럽고 눈이 편안한 파스텔 OS 윈도우 창 프레임 (상단 둥글고 하단은 반듯한 직각) */
@@ -56,7 +62,7 @@
             border-radius: 10px 10px 0 0;
             box-shadow:
                 inset 1px 1px 0 #ffffff,
-                0 3px 10px rgba(227, 148, 179, 0.24),
+                0 4px 12px rgba(227, 148, 179, 0.24),
                 2px 2px 0 rgba(245, 184, 208, 0.55);
             position: relative;
         }
@@ -75,7 +81,7 @@
             border-radius: 8px 8px 0 0;
             color: #9e4769;
             font-weight: bold;
-            padding: 4px 9px;
+            padding: 5px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -95,7 +101,7 @@
             border-radius: 8px 8px 0 0;
             color: #467896;
             font-weight: bold;
-            padding: 4px 9px;
+            padding: 5px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -132,7 +138,7 @@
             border: 1px solid #e69eb9;
             box-shadow: inset 1px 1px 2px rgba(227, 148, 179, 0.16);
             border-radius: 6px;
-            padding: 2px 8px;
+            padding: 3px 9px;
             font-size: 11px;
             color: #825667;
             display: flex;
@@ -140,7 +146,7 @@
             gap: 6px;
         }
 
-        /* 레트로 픽셀 버튼 (부드러운 파스텔 외곽선) */
+        /* 레트로 픽셀 버튼 */
         .pixel-btn {
             background-color: #fff5f9;
             border: 1px solid #e08eae;
@@ -173,11 +179,11 @@
             background-color: #f77ca8;
         }
 
-        /* 아담하고 몽글몽글한 필기체 스티커 로고 타이틀 */
+        /* 필기체 스티커 로고 타이틀 */
         .mega-shrine-title {
             font-family: 'Pacifico', 'Lobster', cursive;
             font-weight: 400;
-            font-size: clamp(1.95rem, 4.2vw, 3.1rem);
+            font-size: clamp(2.1rem, 4.3vw, 3.3rem);
             line-height: 1.2;
             letter-spacing: 0.01em;
             color: #ffc7de;
@@ -204,8 +210,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
-            padding: 4px 6px;
+            gap: 4px;
+            padding: 5px 6px;
             border-radius: 8px;
             border: 1px dashed transparent;
             transition: all 0.12s;
@@ -220,7 +226,7 @@
             border: 1px solid #e8a2bd;
             border-radius: 5px;
             padding: 1px 6px;
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: bold;
             color: #9e4769;
             box-shadow: 1px 1px 0 rgba(242, 182, 206, 0.6);
@@ -250,10 +256,10 @@
             transform: translateY(-1px);
         }
 
-        /* 3D 캔버스 컨테이너 (컴팩트 높이) */
+        /* 3D 캔버스 컨테이너 (해상도에 맞춰 시원하게 확장) */
         #globe3dContainer {
             width: 100%;
-            height: 140px;
+            height: clamp(160px, 21vh, 225px);
             position: relative;
             cursor: grab;
             background-color: #f6fcff;
@@ -279,6 +285,27 @@
             }
             .floating-win {
                 position: absolute;
+            }
+            /* 큰 모니터에서도 창 비율이 꽉 차고 균형 있게 보이도록 반응형 크기/위치 조정 */
+            #win-browser {
+                width: clamp(720px, 55vw, 1080px);
+                left: clamp(98px, 6.8vw, 140px);
+                top: 2px;
+            }
+            #win-globe {
+                width: clamp(275px, 20vw, 375px);
+                right: clamp(22px, 2.2vw, 48px);
+                top: -8px;
+            }
+            #win-sysinfo {
+                width: clamp(250px, 17.5vw, 315px);
+                right: clamp(180px, 14.5vw, 290px);
+                top: clamp(178px, 22.5vh, 250px);
+            }
+            #win-guestbook {
+                width: clamp(330px, 23vw, 440px);
+                right: clamp(16px, 1.8vw, 42px);
+                top: clamp(305px, 38vh, 415px);
             }
         }
         .draggable-handle {
@@ -327,7 +354,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen lg:h-screen lg:overflow-hidden pt-5 pb-12 px-3 sm:px-4 overflow-x-hidden flex flex-col">
+<body class="min-h-screen lg:h-screen lg:overflow-hidden pt-4 pb-12 px-3 sm:px-5 overflow-x-hidden flex flex-col">
 
     <!-- ========================================================== -->
     <!-- 관리자 전용 최상단 사이트 브랜딩(타이틀/파비콘) 플로팅 바    -->
@@ -340,11 +367,11 @@
     </div>
 
     <!-- ========================================================== -->
-    <!-- Y2K 파스텔 핑크 OS 바탕화면 공간 (한 화면 안에 깔끔하게 수납) -->
+    <!-- Y2K 파스텔 핑크 OS 바탕화면 공간                            -->
     <!-- ========================================================== -->
     <div class="w-full flex-1 flex flex-col min-h-0">
 
-        <!-- 1. 바탕화면 상단: 여유 있는 여백의 스티커 필기체 로고 타이틀 -->
+        <!-- 1. 바탕화면 상단: 스티커 필기체 로고 타이틀 -->
         <header class="pt-2 pb-4 flex flex-col items-center text-center relative shrink-0">
             <div class="flex items-center justify-center gap-2 sm:gap-3">
                 <span class="text-xl sm:text-3xl text-[#ff85b3] twinkle select-none" style="text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #e696b5;">★</span>
@@ -356,13 +383,13 @@
         </header>
 
         <!-- ========================================================== -->
-        <!-- 2. 좌측 아이콘 줄 + 아담한 메인 브라우저 창 + 우측 부가 창 3개 -->
+        <!-- 2. 좌측 아이콘 줄 + 반응형 메인 브라우저 창 + 우측 부가 창 3개 -->
         <!-- ========================================================== -->
         <div id="desktopStage" class="desktop-stage space-y-4 lg:space-y-0 pt-1">
 
             <!-- [바탕화면 맨 왼쪽 끝 세로 아이콘 바] -->
-            <nav aria-label="바탕화면 바로가기" class="flex flex-row flex-wrap justify-center lg:flex-col lg:items-start gap-2.5 lg:gap-3 lg:w-[84px]">
-                <button onclick="switchMainTab('about')" class="desktop-icon-btn w-[78px]">
+            <nav aria-label="바탕화면 바로가기" class="flex flex-row flex-wrap justify-center lg:flex-col lg:items-start gap-2.5 lg:gap-3.5 lg:w-[88px]">
+                <button onclick="switchMainTab('about')" class="desktop-icon-btn w-[82px]">
                     <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_rgba(227,148,179,0.55)]">
                         <rect x="4" y="5" width="24" height="22" rx="3" fill="#fff9fb" stroke="#df8fb0" stroke-width="1.8"/>
                         <rect x="4" y="5" width="24" height="6" fill="#ffc7dc" stroke="#df8fb0" stroke-width="1.8"/>
@@ -372,7 +399,7 @@
                     <span class="desktop-icon-label">About.txt</span>
                 </button>
 
-                <button onclick="selectCategory('전체'); switchMainTab('archive');" class="desktop-icon-btn w-[78px]">
+                <button onclick="selectCategory('전체'); switchMainTab('archive');" class="desktop-icon-btn w-[82px]">
                     <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_rgba(227,148,179,0.55)]">
                         <path d="M3 9 L12 9 L15 12 L29 12 L29 26 L3 26 Z" fill="#ffd9e7" stroke="#df8fb0" stroke-width="1.8"/>
                         <rect x="3" y="13" width="26" height="13" fill="#ffecf3" stroke="#df8fb0" stroke-width="1.8"/>
@@ -381,7 +408,7 @@
                     <span class="desktop-icon-label">Web_Archive</span>
                 </button>
 
-                <button onclick="selectRandomSite()" class="desktop-icon-btn w-[78px]">
+                <button onclick="selectRandomSite()" class="desktop-icon-btn w-[82px]">
                     <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_rgba(150,199,227,0.55)]">
                         <circle cx="16" cy="16" r="10" fill="#ffd9e7" stroke="#df8fb0" stroke-width="1.8"/>
                         <ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-28 16 16)" fill="none" stroke="#7ccbf2" stroke-width="2.2"/>
@@ -390,7 +417,7 @@
                     <span class="desktop-icon-label">Random_Surf</span>
                 </button>
 
-                <button onclick="openAdminModal()" class="desktop-icon-btn w-[78px]">
+                <button onclick="openAdminModal()" class="desktop-icon-btn w-[82px]">
                     <svg viewBox="0 0 32 32" class="w-8 h-8 drop-shadow-[1px_2px_0_rgba(227,148,179,0.55)]">
                         <rect x="5" y="6" width="22" height="16" rx="2.5" fill="#fff5f9" stroke="#df8fb0" stroke-width="1.8"/>
                         <rect x="8" y="9" width="16" height="10" fill="#ccebfb" stroke="#df8fb0" stroke-width="1.4"/>
@@ -400,8 +427,8 @@
                 </button>
             </nav>
 
-            <!-- [아담하고 균형 잡힌 메인 브라우저 창] -->
-            <main id="win-browser" class="floating-win w-full lg:w-[710px] xl:w-[770px] lg:left-[96px] lg:top-[2px] z-20 space-y-2">
+            <!-- [비율에 맞춰 확장되는 메인 브라우저 창] -->
+            <main id="win-browser" class="floating-win w-full z-20 space-y-2">
                 
                 <!-- 주인장 전용 편집 툴바 창 -->
                 <div id="ownerControlBar" class="hidden os-window bg-[#fff9fb] p-2 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -412,7 +439,7 @@
                         <button onclick="openSiteModal()" class="pixel-btn pixel-btn-pink px-2.5 py-0.5 font-bold">
                             + 새 사이트 등록
                         </button>
-                        <button onclick="openFolderModal()" class="pixel-btn px-2 py-0.5 font-bold">
+                        <button onclick="openFolderModal()" class="pixel-btn px-2.5 py-0.5 font-bold">
                             + 폴더
                         </button>
                     </div>
@@ -435,7 +462,7 @@
                     </div>
 
                     <!-- 브라우저 상단 메뉴 & 주소창 -->
-                    <div class="bg-[#fff6fa] border-b border-[#eab0c7] px-2.5 py-1.5 space-y-1.5">
+                    <div class="bg-[#fff6fa] border-b border-[#eab0c7] px-3 py-1.5 space-y-1.5">
                         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                             <div class="flex items-center gap-1.5">
                                 <button onclick="switchMainTab('about')" class="pixel-btn px-2.5 py-0.5 font-bold">About</button>
@@ -450,16 +477,16 @@
                     </div>
 
                     <!-- 브라우저 내부 2단 분할: [좌측: Folders 탐색기] + [우측: 메인 뷰포트] -->
-                    <div class="flex flex-col md:flex-row min-h-[345px]">
+                    <div class="flex flex-col md:flex-row min-h-[375px] lg:h-[calc(100vh-275px)] lg:max-h-[600px]">
                         
                         <!-- 왼쪽: 통합 폴더 탐색기 패널 -->
-                        <aside class="w-full md:w-[195px] shrink-0 bg-[#fff9fc] border-b md:border-b-0 md:border-r border-[#f0bdd1] flex flex-col justify-between">
+                        <aside class="w-full md:w-[205px] xl:w-[225px] shrink-0 bg-[#fff9fc] border-b md:border-b-0 md:border-r border-[#f0bdd1] flex flex-col justify-between">
                             <div>
-                                <div class="px-2.5 py-1 bg-[#ffebf3] border-b border-[#f0bdd1] flex items-center justify-between text-[11px] font-bold text-[#9e4769]">
+                                <div class="px-2.5 py-1.5 bg-[#ffebf3] border-b border-[#f0bdd1] flex items-center justify-between text-[11px] font-bold text-[#9e4769]">
                                     <span>Folders</span>
                                     <button id="addFolderBtn" onclick="openFolderModal()" class="hidden pixel-btn px-1.5 py-0 text-[10px]">+추가</button>
                                 </div>
-                                <div class="p-2 text-[11px] space-y-1">
+                                <div class="p-2 text-[11.5px] space-y-1">
                                     <button 
                                         onclick="selectCategory('전체'); switchMainTab('archive');" 
                                         id="cat-btn-전체"
@@ -475,12 +502,12 @@
                             </div>
 
                             <!-- 좌측 하단 미니 88x31 배너 -->
-                            <div class="p-2 border-t border-dotted border-[#f0bdd1] text-center space-y-1 hidden md:block">
+                            <div class="p-2.5 border-t border-dotted border-[#f0bdd1] text-center space-y-1 hidden md:block">
                                 <div onclick="copyShareLink()" title="클릭해서 홈페이지 주소 복사하기" class="pixel-banner-88 mx-auto bg-[#ffdfec] flex flex-col items-center justify-center cursor-pointer hover:scale-105 transition">
                                     <span class="font-bold text-[#b84472] tracking-tighter">★ WEB SHRINE ★</span>
                                     <span class="text-[8px] text-[#785161]">click to link!</span>
                                 </div>
-                                <p class="text-[9px] text-[#a36d82]">배너 클릭 시 주소 복사</p>
+                                <p class="text-[9.5px] text-[#a36d82]">배너 클릭 시 주소 복사</p>
                             </div>
                         </aside>
 
@@ -488,53 +515,53 @@
                         <div class="flex-1 min-w-0 flex flex-col">
                             
                             <!-- 뷰 1: ABOUT -->
-                            <section id="tabAbout" class="inner-grid-paper flex-1 p-4 sm:p-5 flex flex-col items-center justify-center text-center space-y-3">
-                                <div class="os-window bg-white p-5 max-w-sm w-full space-y-2.5">
+                            <section id="tabAbout" class="inner-grid-paper flex-1 p-5 sm:p-6 flex flex-col items-center justify-center text-center space-y-3.5">
+                                <div class="os-window bg-white p-6 max-w-md w-full space-y-3">
                                     <div class="text-xs font-bold text-[#ff85b3]">★ ✦ ★</div>
-                                    <h2 id="aboutCardHeading" class="text-sm font-bold text-[#d45786]">My Little Web Shrine</h2>
-                                    <p class="text-xs text-[#6b4856] leading-relaxed">
+                                    <h2 id="aboutCardHeading" class="text-base font-bold text-[#d45786]">My Little Web Shrine</h2>
+                                    <p class="readable-body text-[13.5px] text-[#5e3d4b] leading-relaxed">
                                         웹 서핑 중 발견한 신기한 실험실, 라디오, 레트로 게임, 유용한 툴을 폴더별로 모아둔 개인 웹 보물창고입니다.
                                     </p>
                                     <div class="pt-1.5 flex flex-wrap items-center justify-center gap-2">
-                                        <button onclick="selectCategory('전체'); switchMainTab('archive');" class="pixel-btn pixel-btn-pink px-3.5 py-1 text-xs font-bold">
+                                        <button onclick="selectCategory('전체'); switchMainTab('archive');" class="pixel-btn pixel-btn-pink px-4 py-1.5 text-xs font-bold">
                                             아카이브 열기
                                         </button>
-                                        <button onclick="selectRandomSite()" class="pixel-btn px-3 py-1 text-xs font-bold">
+                                        <button onclick="selectRandomSite()" class="pixel-btn px-3.5 py-1.5 text-xs font-bold">
                                             랜덤 서핑
                                         </button>
                                     </div>
                                 </div>
-                                <p class="text-[10px] text-[#a36d82]">
+                                <p class="readable-body text-xs text-[#9c6379]">
                                     ※ 왼쪽 <strong>Folders</strong>에서 카테고리를 바로 선택할 수 있어요!
                                 </p>
                             </section>
 
                             <!-- 뷰 2: ARCHIVE -->
-                            <section id="tabArchive" class="hidden flex-1 flex flex-col">
-                                <div class="p-2 bg-[#fffafd] border-b border-dashed border-[#f0bdd1] flex flex-col sm:flex-row gap-1.5 text-xs">
+                            <section id="tabArchive" class="hidden flex-1 flex flex-col min-h-0">
+                                <div class="p-2.5 bg-[#fffafd] border-b border-dashed border-[#f0bdd1] flex flex-col sm:flex-row gap-2 text-xs shrink-0">
                                     <div class="relative flex-1">
                                         <input 
                                             type="text" 
                                             id="searchInput" 
                                             placeholder="사이트 이름, #태그 검색..." 
-                                            class="w-full pl-6 pr-5 py-1 bg-white border border-[#e69eb9] rounded-md text-xs focus:outline-none focus:border-[#ff85b3]"
+                                            class="readable-body w-full pl-6 pr-5 py-1.5 bg-white border border-[#e69eb9] rounded-md text-xs focus:outline-none focus:border-[#ff85b3]"
                                         >
-                                        <span class="absolute left-2 top-1 text-xs text-[#d45786] font-bold">⌕</span>
-                                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1 text-xs text-gray-400 hover:text-pink-500 font-bold">×</button>
+                                        <span class="absolute left-2 top-1.5 text-xs text-[#d45786] font-bold">⌕</span>
+                                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1.5 text-xs text-gray-400 hover:text-pink-500 font-bold">×</button>
                                     </div>
-                                    <select id="sortSelect" onchange="renderSites()" class="px-2 py-1 bg-white border border-[#e69eb9] rounded-md text-xs focus:outline-none">
+                                    <select id="sortSelect" onchange="renderSites()" class="px-2.5 py-1 bg-white border border-[#e69eb9] rounded-md text-xs focus:outline-none">
                                         <option value="newest">최신순</option>
                                         <option value="oldest">오래된순</option>
                                         <option value="title">이름순</option>
                                     </select>
                                 </div>
 
-                                <div class="inner-grid-paper flex-1 p-2.5 max-h-[295px] overflow-y-auto">
-                                    <div id="sitesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div class="inner-grid-paper flex-1 p-3 overflow-y-auto">
+                                    <div id="sitesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     </div>
-                                    <div id="emptyState" class="hidden py-8 text-center space-y-2">
-                                        <p class="text-xs font-bold text-[#b55a7d]">조건에 맞는 보물 사이트가 없어요 (；´д｀)</p>
-                                        <button onclick="resetFilters()" class="pixel-btn px-3 py-1 text-xs">전체 보기</button>
+                                    <div id="emptyState" class="hidden py-10 text-center space-y-2.5">
+                                        <p class="readable-body text-sm font-semibold text-[#b55a7d]">조건에 맞는 보물 사이트가 없어요 (；´д｀)</p>
+                                        <button onclick="resetFilters()" class="pixel-btn px-3.5 py-1 text-xs">전체 보기</button>
                                     </div>
                                 </div>
                             </section>
@@ -542,7 +569,7 @@
                     </div>
 
                     <!-- 브라우저 하단 상태 표시줄 -->
-                    <div class="bg-[#fff6fa] border-t border-[#eab0c7] px-2.5 py-1 flex items-center justify-between text-[10px] text-[#9c6379]">
+                    <div class="bg-[#fff6fa] border-t border-[#eab0c7] px-3 py-1 flex items-center justify-between text-[10.5px] text-[#9c6379]">
                         <span id="currentArchiveTitle">Done :: About This Shrine</span>
                         <span>Internet Zone | 100%</span>
                     </div>
@@ -550,7 +577,7 @@
             </main>
 
             <!-- [부가 창 1 - 우측 상단 3D 인터넷 로고 창] -->
-            <div id="win-globe" class="floating-win os-window w-full lg:w-[265px] lg:right-[24px] lg:top-[-8px] z-20">
+            <div id="win-globe" class="floating-win os-window w-full z-20">
                 <div class="os-titlebar-sky draggable-handle text-[11px]">
                     <span class="truncate">Internet_Globe_3D.exe</span>
                     <div class="win-ctrl-group">
@@ -559,8 +586,8 @@
                     </div>
                 </div>
                 <div id="globe3dContainer"></div>
-                <div class="bg-[#f0f9ff] border-t border-[#b5dcf2] px-2 py-0.5 flex items-center justify-between text-[10px] text-[#467896]">
-                    <span class="flex items-center gap-1 font-bold">
+                <div class="bg-[#f0f9ff] border-t border-[#b5dcf2] px-2.5 py-1 flex items-center justify-between text-[10.5px] text-[#467896]">
+                    <span class="flex items-center gap-1.5 font-bold">
                         <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#68c3ed]"></span>
                         WWW CONNECTED
                     </span>
@@ -568,7 +595,7 @@
             </div>
 
             <!-- [부가 창 2 - 좌측으로 엇갈리게 배치된 System_Info.exe 창] -->
-            <div id="win-sysinfo" class="floating-win os-window w-full lg:w-[245px] lg:right-[168px] lg:top-[156px] z-25">
+            <div id="win-sysinfo" class="floating-win os-window w-full z-25">
                 <div class="os-titlebar draggable-handle text-[11px]">
                     <span class="truncate">System_Info.exe</span>
                     <div class="win-ctrl-group">
@@ -576,28 +603,28 @@
                         <span class="win-ctrl-btn">×</span>
                     </div>
                 </div>
-                <div class="p-2 text-[11px] space-y-1 bg-[#fffefe]">
+                <div class="p-2.5 text-[11.5px] space-y-1.5 bg-[#fffefe]">
                     <div class="flex items-center justify-between">
                         <span class="text-[#9c6379] font-bold">Online Since:</span>
-                        <span id="siteOpenedDate" class="px-1.5 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
+                        <span id="siteOpenedDate" class="px-2 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
                             2026.12.07
                         </span>
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-[#9c6379] font-bold">Running Days:</span>
-                        <span id="siteRunningDays" class="px-1.5 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
+                        <span id="siteRunningDays" class="px-2 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
                             D+1일째
                         </span>
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-[#9c6379] font-bold">Visitors:</span>
-                        <span id="hitCounterDisplay" class="px-1.5 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
+                        <span id="hitCounterDisplay" class="px-2 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
                             000001
                         </span>
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-[#9c6379] font-bold">Saved Links:</span>
-                        <span id="sidebarTotalSites" class="px-1.5 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
+                        <span id="sidebarTotalSites" class="px-2 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
                             0개
                         </span>
                     </div>
@@ -605,7 +632,7 @@
             </div>
 
             <!-- [부가 창 3 - 우측 하단 방명록 창 (지그재그 계단 배치)] -->
-            <div id="win-guestbook" class="floating-win os-window w-full lg:w-[325px] lg:right-[14px] lg:top-[276px] z-30">
+            <div id="win-guestbook" class="floating-win os-window w-full z-30">
                 <div class="os-titlebar draggable-handle text-[11px]">
                     <span>Guestbook.exe</span>
                     <div class="win-ctrl-group">
@@ -621,7 +648,7 @@
                             maxlength="12" 
                             required 
                             placeholder="닉네임" 
-                            class="w-full px-2.5 py-1 bg-[#fffafd] border border-[#e69eb9] rounded-md text-xs focus:outline-none focus:border-[#ff85b3]"
+                            class="readable-body w-full px-2.5 py-1.5 bg-[#fffafd] border border-[#e69eb9] rounded-md text-xs focus:outline-none focus:border-[#ff85b3]"
                         >
                         <div class="flex gap-1.5">
                             <input 
@@ -630,12 +657,12 @@
                                 maxlength="60" 
                                 required 
                                 placeholder="방명록 한 줄 남기기" 
-                                class="flex-1 min-w-0 px-2.5 py-1 bg-[#fffafd] border border-[#e69eb9] rounded-md text-xs focus:outline-none focus:border-[#ff85b3]"
+                                class="readable-body flex-1 min-w-0 px-2.5 py-1.5 bg-[#fffafd] border border-[#e69eb9] rounded-md text-xs focus:outline-none focus:border-[#ff85b3]"
                             >
-                            <button type="submit" class="pixel-btn pixel-btn-pink px-3 py-1 font-bold shrink-0">등록</button>
+                            <button type="submit" class="pixel-btn pixel-btn-pink px-3.5 py-1 font-bold shrink-0">등록</button>
                         </div>
                     </form>
-                    <div id="guestbookList" class="max-h-[145px] overflow-y-auto space-y-1.5 pt-1.5 border-t border-dotted border-[#f0bdd1]">
+                    <div id="guestbookList" class="max-h-[160px] xl:max-h-[210px] overflow-y-auto space-y-1.5 pt-1.5 border-t border-dotted border-[#f0bdd1]">
                         <!-- JS로 방명록 렌더링 -->
                     </div>
                 </div>
@@ -722,12 +749,12 @@
 
                 <div>
                     <label class="block font-bold mb-1 text-[#9e4769]">사이트 주소 (URL) <span class="text-pink-500">*</span></label>
-                    <input type="url" id="siteUrl" required placeholder="https://neal.fun" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
+                    <input type="url" id="siteUrl" required placeholder="https://neal.fun" class="readable-body w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                 </div>
 
                 <div>
                     <label class="block font-bold mb-1 text-[#9e4769]">사이트 이름 <span class="text-pink-500">*</span></label>
-                    <input type="text" id="siteTitle" required placeholder="예: Neal.fun - 신기한 웹 실험실" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
+                    <input type="text" id="siteTitle" required placeholder="예: Neal.fun - 신기한 웹 실험실" class="readable-body w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                 </div>
 
                 <div>
@@ -738,12 +765,12 @@
 
                 <div>
                     <label class="block font-bold mb-1 text-[#9e4769]">주인장 한 줄 코멘트 <span class="text-pink-500">*</span></label>
-                    <textarea id="siteDesc" rows="3" required placeholder="이 사이트가 왜 재밌는지 메모를 남겨주세요" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3] resize-none"></textarea>
+                    <textarea id="siteDesc" rows="3" required placeholder="이 사이트가 왜 재밌는지 메모를 남겨주세요" class="readable-body w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3] resize-none"></textarea>
                 </div>
 
                 <div>
                     <label class="block font-bold mb-1 text-[#9e4769]">해시태그 (쉼표로 구분)</label>
-                    <input type="text" id="siteTags" placeholder="예: 레트로, 시간순삭, 무료툴, 추천" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
+                    <input type="text" id="siteTags" placeholder="예: 레트로, 시간순삭, 무료툴, 추천" class="readable-body w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                 </div>
 
                 <div class="pt-2 flex items-center justify-end gap-2 border-t border-dashed border-[#f0bdd1]">
@@ -766,7 +793,7 @@
             <form onsubmit="handleFolderSubmit(event)" class="p-4 space-y-3 text-xs bg-[#fffefe]">
                 <div>
                     <label class="block font-bold mb-1 text-[#9e4769]">새 폴더 이름</label>
-                    <input type="text" id="newFolderName" required maxlength="18" placeholder="예: 픽셀_아트워크" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none">
+                    <input type="text" id="newFolderName" required maxlength="18" placeholder="예: 픽셀_아트워크" class="readable-body w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none">
                 </div>
                 <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
                     <button type="button" onclick="closeFolderModal()" class="pixel-btn px-3 py-1">취소</button>
@@ -789,7 +816,7 @@
                 <input type="hidden" id="oldFolderNameInput">
                 <div>
                     <label class="block font-bold mb-1 text-[#9e4769]">새 폴더 이름</label>
-                    <input type="text" id="renameFolderNameInput" required maxlength="18" placeholder="새 폴더 이름 입력" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
+                    <input type="text" id="renameFolderNameInput" required maxlength="18" placeholder="새 폴더 이름 입력" class="readable-body w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                 </div>
                 <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
                     <button type="button" onclick="closeRenameFolderModal()" class="pixel-btn px-3 py-1">취소</button>
@@ -810,7 +837,7 @@
             </div>
             <div class="p-4 text-xs bg-[#fffefe] space-y-3">
                 <p id="deleteFolderTargetTitle" class="font-bold text-[#d45786]">이 폴더를 삭제할까요?</p>
-                <p id="deleteFolderDesc" class="text-[#825667]">폴더 안의 사이트는 삭제되지 않고 다른 폴더로 안전하게 이동됩니다.</p>
+                <p id="deleteFolderDesc" class="readable-body text-[#825667]">폴더 안의 사이트는 삭제되지 않고 다른 폴더로 안전하게 이동됩니다.</p>
                 <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
                     <button onclick="closeDeleteFolderModal()" class="pixel-btn px-3 py-1">취소</button>
                     <button onclick="confirmDeleteFolder()" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">폴더 삭제</button>
@@ -830,7 +857,7 @@
             </div>
             <div class="p-4 text-xs bg-[#fffefe] space-y-3">
                 <p id="deleteTargetTitle" class="font-bold text-[#d45786]">이 사이트를 목록에서 삭제할까요?</p>
-                <p class="text-[#825667]">삭제하면 방문자 화면에서도 즉시 사라집니다.</p>
+                <p class="readable-body text-[#825667]">삭제하면 방문자 화면에서도 즉시 사라집니다.</p>
                 <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
                     <button onclick="closeDeleteModal()" class="pixel-btn px-3 py-1">취소</button>
                     <button onclick="confirmDeleteSite()" class="pixel-btn pixel-btn-pink px-4 py-1 font-bold">삭제하기</button>
@@ -865,7 +892,7 @@
             <form onsubmit="handleSiteSettingsSubmit(event)" class="p-4 text-xs bg-[#fffefe] space-y-3">
                 <div>
                     <label class="block font-bold mb-1 text-[#9e4769]">브라우저 & 홈페이지 타이틀명</label>
-                    <input type="text" id="settingSiteNameInput" required maxlength="32" placeholder="예: My Little Web Shrine" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
+                    <input type="text" id="settingSiteNameInput" required maxlength="32" placeholder="예: My Little Web Shrine" class="readable-body w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                 </div>
 
                 <div>
@@ -877,7 +904,7 @@
 
                 <div>
                     <label class="block font-bold mb-1 text-[#9e4769]">또는 직접 파비콘 이미지 URL 입력 (선택)</label>
-                    <input type="url" id="settingCustomFaviconInput" placeholder="https://example.com/favicon.png (비워두면 위 선택 아이콘 적용)" class="w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
+                    <input type="url" id="settingCustomFaviconInput" placeholder="https://example.com/favicon.png (비워두면 위 선택 아이콘 적용)" class="readable-body w-full px-2.5 py-1.5 bg-white border border-[#e69eb9] rounded-md focus:outline-none focus:border-[#ff85b3]">
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-dashed border-[#f0bdd1]">
@@ -920,8 +947,8 @@
             if (!container || typeof THREE === 'undefined') return;
 
             const scene = new THREE.Scene();
-            const width = container.clientWidth || 266;
-            const height = container.clientHeight || 140;
+            const width = container.clientWidth || 300;
+            const height = container.clientHeight || 180;
 
             const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 1000);
             camera.position.set(0, 0.15, 5.2);
@@ -1072,8 +1099,8 @@
             }, { passive: true });
 
             window.addEventListener('resize', () => {
-                const newW = container.clientWidth || 266;
-                const newH = container.clientHeight || 140;
+                const newW = container.clientWidth || 300;
+                const newH = container.clientHeight || 180;
                 camera.aspect = newW / newH;
                 camera.updateProjectionMatrix();
                 renderer.setSize(newW, newH);
@@ -1457,7 +1484,7 @@
                 let domain = '';
                 try { domain = new URL(site.url).hostname.replace('www.', ''); } catch { domain = site.url; }
                 const tagsHtml = (site.tags || []).map(tag => 
-                    `<span onclick="searchByTag('${escapeHtml(tag)}')" class="cursor-pointer px-1.5 py-0.5 bg-[#fff4f8] hover:bg-[#ffdfec] border border-[#ebb0c7] rounded text-[10px] text-[#b55a7d]">#${escapeHtml(tag)}</span>`
+                    `<span onclick="searchByTag('${escapeHtml(tag)}')" class="readable-body cursor-pointer px-1.5 py-0.5 bg-[#fff4f8] hover:bg-[#ffdfec] border border-[#ebb0c7] rounded text-[11px] font-medium text-[#b55a7d]">#${escapeHtml(tag)}</span>`
                 ).join('');
 
                 const adminBtns = state.isOwner ? `
@@ -1468,29 +1495,29 @@
                 ` : '';
 
                 return `
-                    <article class="site-shrine-card p-2.5 space-y-1.5">
+                    <article class="site-shrine-card p-3 space-y-2">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="px-1.5 py-0.2 bg-[#f0f9ff] border border-[#9fd0eb] rounded text-[10px] font-bold text-[#437ca1]">
+                                    <span class="px-1.5 py-0.5 bg-[#f0f9ff] border border-[#9fd0eb] rounded text-[10px] font-bold text-[#437ca1]">
                                         ${escapeHtml(site.category)}
                                     </span>
-                                    <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="font-bold text-xs text-[#d45786] hover:underline truncate">
+                                    <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="readable-body font-bold text-[13.5px] text-[#d45786] hover:underline truncate">
                                         ${escapeHtml(site.title)}
                                     </a>
                                 </div>
-                                <p class="text-[10px] font-mono text-[#a36d82] truncate mt-0.5">${escapeHtml(domain)}</p>
+                                <p class="text-[10.5px] font-mono text-[#a36d82] truncate mt-0.5">${escapeHtml(domain)}</p>
                             </div>
                             ${adminBtns}
                         </div>
 
-                        <p class="text-[11px] text-[#6b4856] leading-relaxed bg-[#fffafd] p-1.5 rounded border border-dashed border-[#f2c4d6]">
+                        <p class="readable-body text-[12.5px] text-[#5c3c49] leading-relaxed bg-[#fffafd] p-2 rounded border border-dashed border-[#f2c4d6]">
                             ${escapeHtml(site.description)}
                         </p>
 
                         <div class="flex items-center justify-between gap-2 pt-0.5">
                             <div class="flex flex-wrap gap-1">${tagsHtml}</div>
-                            <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-pink px-2 py-0.5 text-[10px] font-bold shrink-0">
+                            <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-pink px-2.5 py-0.5 text-[10.5px] font-bold shrink-0">
                                 방문하기
                             </a>
                         </div>
@@ -1502,12 +1529,12 @@
         function renderGuestbook() {
             const listEl = document.getElementById('guestbookList');
             listEl.innerHTML = state.guestbook.map(entry => `
-                <div class="bg-[#fffafd] border border-[#f2c4d6] rounded-md p-2">
+                <div class="bg-[#fffafd] border border-[#f2c4d6] rounded-md p-2.5">
                     <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-bold text-[#d45786]">${escapeHtml(entry.name)}</span>
+                        <span class="readable-body font-bold text-[#d45786]">${escapeHtml(entry.name)}</span>
                         <span class="text-[#a36d82]">${escapeHtml(entry.createdAt || '오늘')}</span>
                     </div>
-                    <p class="text-xs text-[#6b4856] mt-0.5 leading-snug break-words">${escapeHtml(entry.message)}</p>
+                    <p class="readable-body text-[12.5px] text-[#5c3c49] mt-1 leading-snug break-words">${escapeHtml(entry.message)}</p>
                 </div>
             `).join('');
         }
@@ -1601,11 +1628,11 @@
             if (state.isOwner) {
                 body.innerHTML = `
                     <p class="font-bold text-[#c93b70]">현재 주인장(관리자) 모드로 로그인되어 있습니다.</p>
-                    <p class="text-[#593b47]">로그아웃하면 방문자 읽기 전용 모드로 전환됩니다.</p>
+                    <p class="readable-body text-[#593b47]">로그아웃하면 방문자 읽기 전용 모드로 전환됩니다.</p>
                     <form onsubmit="handleAdminPassChange(event)" class="space-y-2 pt-2 border-t border-dashed border-[#e092b0]">
                         <label class="block font-bold text-[#6e2d47]">관리자 비밀번호 변경</label>
                         <div class="relative flex items-center">
-                            <input type="password" id="changePassInput" required minlength="4" placeholder="새 비밀번호 4자리 이상" class="w-full pl-2.5 pr-9 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
+                            <input type="password" id="changePassInput" required minlength="4" placeholder="새 비밀번호 4자리 이상" class="readable-body w-full pl-2.5 pr-9 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]">
                             <button type="button" onclick="togglePasswordVisibility('changePassInput', this)" aria-label="비밀번호 보기" class="absolute right-2 p-0.5 text-[#9c5b74] hover:opacity-80">
                                 <svg viewBox="0 0 20 20" class="w-4 h-4"><path d="M2 10C3.8 6.5 6.8 5 10 5C13.2 5 16.2 6.5 18 10C16.2 13.5 13.2 15 10 15C6.8 15 3.8 13.5 2 10Z" fill="none" stroke="#9c5b74" stroke-width="1.6"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="#9c5b74" stroke-width="1.4"/><line x1="3" y1="17" x2="17" y2="3" stroke="#d92b6b" stroke-width="1.8"/></svg>
                             </button>
@@ -1632,13 +1659,13 @@
                                     required 
                                     placeholder="주인장 비밀번호 입력" 
                                     oninput="document.getElementById('adminLoginError').classList.add('hidden')"
-                                    class="w-full pl-2.5 pr-9 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]"
+                                    class="readable-body w-full pl-2.5 pr-9 py-1.5 bg-white border border-[#b5748d] rounded focus:outline-none focus:border-[#ff699f]"
                                 >
                                 <button type="button" onclick="togglePasswordVisibility('loginPassInput', this)" aria-label="비밀번호 보기" class="absolute right-2 p-0.5 text-[#9c5b74] hover:opacity-80">
                                     <svg viewBox="0 0 20 20" class="w-4 h-4"><path d="M2 10C3.8 6.5 6.8 5 10 5C13.2 5 16.2 6.5 18 10C16.2 13.5 13.2 15 10 15C6.8 15 3.8 13.5 2 10Z" fill="none" stroke="#9c5b74" stroke-width="1.6"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="#9c5b74" stroke-width="1.4"/><line x1="3" y1="17" x2="17" y2="3" stroke="#d92b6b" stroke-width="1.8"/></svg>
                                 </button>
                             </div>
-                            <p id="adminLoginError" class="hidden mt-1.5 text-[11px] font-bold text-[#d92b6b]">
+                            <p id="adminLoginError" class="readable-body hidden mt-1.5 text-xs font-semibold text-[#d92b6b]">
                                 비밀번호가 올바르지 않습니다. 다시 확인해주세요!
                             </p>
                         </div>
