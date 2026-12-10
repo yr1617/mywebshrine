@@ -1181,13 +1181,26 @@
         };
 
         async function initAppStorage() {
+            const USER_FIREBASE_CONFIG = {
+                apiKey: "AIzaSyDUJvkWrTfZusnveYqglAJssSr4T_-ntzM",
+                authDomain: "webshrine-615ba.firebaseapp.com",
+                projectId: "webshrine-615ba",
+                storageBucket: "webshrine-615ba.firebasestorage.app",
+                messagingSenderId: "840106758401",
+                appId: "1:840106758401:web:ca14ab2cadcfd00a7e0b00",
+                measurementId: "G-49Z07TCB8F"
+            };
+
             try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
+                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+                    ? JSON.parse(__firebase_config)
+                    : USER_FIREBASE_CONFIG;
+
+                if (firebaseConfig && firebaseConfig.apiKey) {
                     const app = initializeApp(firebaseConfig);
                     const auth = getAuth(app);
                     state.db = getFirestore(app);
-                    state.appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+                    state.appId = typeof __app_id !== 'undefined' ? __app_id : 'webshrine-615ba';
 
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         await signInWithCustomToken(auth, __initial_auth_token);
