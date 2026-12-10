@@ -437,6 +437,9 @@
                         <button onclick="openFolderModal()" class="pixel-btn px-2.5 py-0.5 font-bold">
                             + 폴더
                         </button>
+                        <button onclick="openAdminModal()" class="pixel-btn px-2.5 py-0.5 font-bold">
+                            비밀번호 변경
+                        </button>
                     </div>
                 </div>
 
@@ -687,7 +690,6 @@
             </span>
         </div>
         <div class="flex items-center gap-2">
-            <span id="footerAuthStatus" class="text-[#9c6379] font-bold">모드: 방문자 (읽기 전용)</span>
             <span id="taskbarClock" class="px-2 py-0.2 bg-white border border-[#e69eb9] rounded font-mono font-bold text-[#9e4769]">12:00 PM</span>
         </div>
     </footer>
@@ -1687,7 +1689,6 @@
             document.getElementById('topGlobalAdminBar').classList.toggle('hidden', !active);
             document.getElementById('addFolderBtn').classList.toggle('hidden', !active);
             document.getElementById('navOwnerBtn').textContent = active ? 'Admin_ON' : 'Owner_Login';
-            document.getElementById('footerAuthStatus').textContent = active ? '모드: 주인장 (편집 가능)' : '모드: 방문자 (읽기 전용)';
             renderCategories();
             renderSites();
         }
