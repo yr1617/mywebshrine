@@ -297,15 +297,10 @@
                 right: clamp(22px, 2.2vw, 48px);
                 top: -8px;
             }
-            #win-sysinfo {
-                width: clamp(250px, 17.5vw, 315px);
-                right: clamp(180px, 14.5vw, 290px);
-                top: clamp(178px, 22.5vh, 250px);
-            }
             #win-guestbook {
                 width: clamp(330px, 23vw, 440px);
                 right: clamp(16px, 1.8vw, 42px);
-                top: clamp(305px, 38vh, 415px);
+                top: clamp(245px, 31vh, 330px);
             }
         }
         .draggable-handle {
@@ -594,44 +589,7 @@
                 </div>
             </div>
 
-            <!-- [부가 창 2 - 좌측으로 엇갈리게 배치된 System_Info.exe 창] -->
-            <div id="win-sysinfo" class="floating-win os-window w-full z-25">
-                <div class="os-titlebar draggable-handle text-[11px]">
-                    <span class="truncate">System_Info.exe</span>
-                    <div class="win-ctrl-group">
-                        <span class="win-ctrl-btn">_</span>
-                        <span class="win-ctrl-btn">×</span>
-                    </div>
-                </div>
-                <div class="p-2.5 text-[11.5px] space-y-1.5 bg-[#fffefe]">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[#9c6379] font-bold">Online Since:</span>
-                        <span id="siteOpenedDate" class="px-2 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
-                            2026.12.07
-                        </span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[#9c6379] font-bold">Running Days:</span>
-                        <span id="siteRunningDays" class="px-2 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
-                            D+1일째
-                        </span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[#9c6379] font-bold">Visitors:</span>
-                        <span id="hitCounterDisplay" class="px-2 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
-                            000001
-                        </span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[#9c6379] font-bold">Saved Links:</span>
-                        <span id="sidebarTotalSites" class="px-2 py-0.2 bg-[#fff3f8] border border-[#eba4bf] rounded font-mono font-bold text-[#d45786]">
-                            0개
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- [부가 창 3 - 우측 하단 방명록 창 (지그재그 계단 배치)] -->
+            <!-- [부가 창 2 - 우측 하단 방명록 창] -->
             <div id="win-guestbook" class="floating-win os-window w-full z-30">
                 <div class="os-titlebar draggable-handle text-[11px]">
                     <span>Guestbook.exe</span>
@@ -662,7 +620,7 @@
                             <button type="submit" class="pixel-btn pixel-btn-pink px-3.5 py-1 font-bold shrink-0">등록</button>
                         </div>
                     </form>
-                    <div id="guestbookList" class="max-h-[160px] xl:max-h-[210px] overflow-y-auto space-y-1.5 pt-1.5 border-t border-dotted border-[#f0bdd1]">
+                    <div id="guestbookList" class="max-h-[190px] xl:max-h-[250px] overflow-y-auto space-y-1.5 pt-1.5 border-t border-dotted border-[#f0bdd1]">
                         <!-- JS로 방명록 렌더링 -->
                     </div>
                 </div>
@@ -1271,7 +1229,6 @@
 
                 let hits = parseInt(localStorage.getItem('shrine_hits_v1') || '1', 10) + 1;
                 localStorage.setItem('shrine_hits_v1', String(hits));
-                document.getElementById('hitCounterDisplay').textContent = String(hits).padStart(6, '0');
             } catch (e) {
                 console.error(e);
             }
@@ -1346,7 +1303,6 @@
             getDoc(metaDoc('stats')).then(async (snap) => {
                 const nextHits = (snap.exists() ? (snap.data().hits || 1) : 1) + 1;
                 await setDoc(metaDoc('stats'), { hits: nextHits }, { merge: true });
-                document.getElementById('hitCounterDisplay').textContent = String(nextHits).padStart(6, '0');
             }).catch(() => {});
         }
 
@@ -1387,13 +1343,8 @@
         }
 
         function updateStatsUI() {
-            document.getElementById('sidebarTotalSites').textContent = `${state.sites.length}개`;
-            document.getElementById('count-전체').textContent = `(${state.sites.length})`;
-
-            const openedDate = new Date('2026-12-07T00:00:00');
-            const now = new Date();
-            const diffDays = Math.max(1, Math.floor((now - openedDate) / (1000 * 60 * 60 * 24)) + 1);
-            document.getElementById('siteRunningDays').textContent = `D+${diffDays}일째`;
+            const countAllEl = document.getElementById('count-전체');
+            if (countAllEl) countAllEl.textContent = `(${state.sites.length})`;
         }
 
         function renderCategories() {
